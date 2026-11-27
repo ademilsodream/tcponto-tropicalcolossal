@@ -17,12 +17,12 @@ export const ShiftValidationInfo: React.FC<ShiftValidationInfoProps> = ({
 
   return (
     <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-      <div className="flex items-center gap-2 text-blue-700 text-sm">
+      <div className="flex items-center gap-2 text-secondary text-sm">
         <Timer className="w-4 h-4" />
         <span>{currentShiftMessage}</span>
       </div>
       {nextButtonAvailable && timeUntilNext !== undefined && timeUntilNext > 0 && (
-        <div className="text-xs text-blue-600 mt-1">
+        <div className="text-xs text-secondary mt-1">
           Próximo registro em {timeUntilNext} minutos
         </div>
       )}

@@ -36,7 +36,7 @@ const AnnouncementModal: React.FC<AnnouncementModalProps> = ({
       case 'high':
         return <AlertTriangle className="w-5 h-5 text-red-500" />;
       case 'low':
-        return <Info className="w-5 h-5 text-blue-500" />;
+        return <Info className="w-5 h-5 text-secondary" />;
       default:
         return <Bell className="w-5 h-5 text-orange-500" />;
     }
@@ -86,15 +86,15 @@ const AnnouncementModal: React.FC<AnnouncementModalProps> = ({
         
         <div className="space-y-4">
           <div>
-            <h3 className="font-semibold text-gray-900 mb-2">
+            <h3 className="font-semibold text-foreground mb-2">
               {announcement.title}
             </h3>
-            <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
+            <p className="text-foreground leading-relaxed whitespace-pre-wrap">
               {announcement.content}
             </p>
           </div>
 
-          <div className="text-xs text-gray-500 border-t pt-3">
+          <div className="text-xs text-muted-foreground border-t pt-3">
             <div>
               Publicado em: {format(new Date(announcement.created_at), "dd 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: ptBR })}
             </div>

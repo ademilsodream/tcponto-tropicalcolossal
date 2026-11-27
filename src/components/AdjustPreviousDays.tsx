@@ -614,19 +614,19 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center space-y-4">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <span className="text-lg font-medium">Carregando...</span>
+          <span className="text-lg font-medium">A carregar…</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {onBack && (
@@ -640,8 +640,8 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
               </Button>
             )}
             <div className="flex items-center gap-3">
-              <CalendarIcon className="w-6 h-6 text-blue-600" />
-              <h1 className="text-xl font-bold text-gray-900">Ajuste de Registros</h1>
+              <CalendarIcon className="w-6 h-6 text-secondary" />
+              <h1 className="text-xl font-bold text-foreground">Ajuste de Registros</h1>
             </div>
           </div>
         </div>
@@ -679,7 +679,7 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
           {/* Cabeçalho dos dias da semana */}
           <div className="grid grid-cols-7 gap-1 mb-2">
             {['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((day) => (
-              <div key={day} className="text-center text-sm font-medium text-gray-600 py-2">
+              <div key={day} className="text-center text-sm font-medium text-muted-foreground py-2">
                 {day}
               </div>
             ))}
@@ -696,7 +696,7 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
                   "h-12 rounded-lg text-sm font-medium transition-colors relative",
                   // Cores baseadas na disponibilidade
                   day.canEdit 
-                    ? "bg-green-50 border border-green-200 hover:bg-green-100 text-green-800" 
+                    ? "bg-green-50 border border-green-200 hover:bg-success/15 text-success-ink" 
                     : "bg-red-50 border border-red-200 text-red-600 cursor-not-allowed",
                   // Destaque para mês atual
                   day.isCurrentMonth 
@@ -731,8 +731,8 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
         </div>
 
         {/* Instruções */}
-        <div className="bg-white rounded-xl shadow-sm border p-8 text-center text-gray-500">
-          <CalendarIcon className="w-16 h-16 mx-auto mb-4 text-gray-300" />
+        <div className="bg-white rounded-xl shadow-sm border p-8 text-center text-muted-foreground">
+          <CalendarIcon className="w-16 h-16 mx-auto mb-4 text-muted-foreground/70" />
           <p className="text-base">Selecione um dia no calendário para editar os registros</p>
         </div>
       </div>
@@ -765,7 +765,7 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
                   Preencher com horário do turno
                 </Button>
                 {!shiftSchedule && (
-                  <p className="text-xs text-gray-500 mt-1 text-center">
+                  <p className="text-xs text-muted-foreground mt-1 text-center">
                     Sem turno configurado para este dia da semana
                   </p>
                 )}
@@ -788,7 +788,7 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
                       disabled={submitting}
                       className="h-12 text-base"
                     />
-                    <div className="text-sm text-gray-500">
+                    <div className="text-sm text-muted-foreground">
                       Atual: {timeRecord[field] || 'Não registrado'}
                     </div>
                     <Label className="text-xs text-muted-foreground">Obra desta batida</Label>
@@ -866,7 +866,7 @@ const AdjustPreviousDays: React.FC<AdjustPreviousDaysProps> = ({ onBack }) => {
                 </Button>
               </div>
 
-              <p className="text-sm text-gray-500 text-center">
+              <p className="text-sm text-muted-foreground text-center">
                 * A solicitação será enviada para aprovação do RH.
                 Você será notificado quando for processada.
               </p>

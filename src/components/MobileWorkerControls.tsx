@@ -32,14 +32,14 @@ export const MobileWorkerControls: React.FC<MobileWorkerControlsProps> = ({
   return (
     <div className="space-y-3">
       {/* Status da localização atual */}
-      <div className="bg-gray-50 p-3 rounded-lg">
+      <div className="bg-muted/50 p-3 rounded-lg">
         <div className="flex items-center gap-2 mb-2">
-          <MapPin className="w-4 h-4 text-blue-600" />
+          <MapPin className="w-4 h-4 text-secondary" />
           <span className="text-sm font-medium">Status da Localização</span>
         </div>
         
         {isValidating ? (
-          <div className="flex items-center gap-2 text-sm text-gray-600">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="w-4 h-4 animate-spin" />
             Validando localização...
           </div>
@@ -55,7 +55,7 @@ export const MobileWorkerControls: React.FC<MobileWorkerControlsProps> = ({
             )}
           </div>
         ) : (
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-muted-foreground">
             Nenhum local identificado
           </div>
         )}

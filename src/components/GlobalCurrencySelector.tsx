@@ -9,7 +9,7 @@ const GlobalCurrencySelector: React.FC = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-medium text-gray-700">Moeda:</span>
+      <span className="text-sm font-medium text-foreground">Moeda:</span>
       <Select value={currency} onValueChange={setCurrency}>
         <SelectTrigger className="w-36">
           <SelectValue />

@@ -267,7 +267,7 @@ export const TimeRecordRegistration: React.FC<TimeRecordRegistrationProps> = ({
               )}
             </Button>
             
-            <p className="text-xs text-gray-500 text-center">
+            <p className="text-xs text-muted-foreground text-center">
               Calibra o GPS automaticamente antes de registrar para máxima precisão
             </p>
           </div>

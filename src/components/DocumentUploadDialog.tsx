@@ -181,7 +181,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onUp
           {/* Seleção de arquivo */}
           <div className="space-y-2">
             <Label htmlFor="file" className="text-base font-medium">Arquivo *</Label>
-            <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-blue-400 transition-colors">
+            <div className="border-2 border-dashed border-border rounded-lg p-4 text-center hover:border-blue-400 transition-colors">
               <input
                 id="file"
                 type="file"
@@ -193,7 +193,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onUp
                 {selectedFile ? (
                   <div className="space-y-2">
                     <div className="flex items-center justify-center gap-2">
-                      <FileText className="w-6 h-6 text-blue-600" />
+                      <FileText className="w-6 h-6 text-secondary" />
                       <span className="font-medium">{selectedFile.name}</span>
                       <Button
                         type="button"
@@ -208,15 +208,15 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onUp
                         <X className="w-4 h-4" />
                       </Button>
                     </div>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted-foreground">
                       {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
                     </p>
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <Upload className="w-8 h-8 mx-auto text-gray-400" />
+                    <Upload className="w-8 h-8 mx-auto text-muted-foreground/70" />
                     <p className="text-base font-medium">Clique para selecionar arquivo</p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted-foreground">
                       PDF, DOC, DOCX, XLS, XLSX (máx. 10MB)
                     </p>
                   </div>

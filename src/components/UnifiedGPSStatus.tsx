@@ -80,19 +80,19 @@ export const UnifiedGPSStatus: React.FC<UnifiedGPSStatusProps> = ({
       {!hideDetails && location && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div>
-            <span className="text-gray-500">Latitude:</span>
+            <span className="text-muted-foreground">Latitude:</span>
             <span className="ml-2 font-mono">{location.latitude.toFixed(6)}</span>
           </div>
           <div>
-            <span className="text-gray-500">Longitude:</span>
+            <span className="text-muted-foreground">Longitude:</span>
             <span className="ml-2 font-mono">{location.longitude.toFixed(6)}</span>
           </div>
           <div>
-            <span className="text-gray-500">Precisão:</span>
+            <span className="text-muted-foreground">Precisão:</span>
             <span className="ml-2">{Math.round(location.accuracy)}m</span>
           </div>
           <div>
-            <span className="text-gray-500">Atualizado:</span>
+            <span className="text-muted-foreground">Atualizado:</span>
             <span className="ml-2">{new Date(location.timestamp).toLocaleTimeString()}</span>
           </div>
         </div>

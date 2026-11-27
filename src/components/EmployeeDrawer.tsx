@@ -96,7 +96,7 @@ const EmployeeDrawer: React.FC<EmployeeDrawerProps> = ({ activeScreen, onScreenC
               className="w-10 h-10 rounded-full mr-3" 
             />
             <div>
-              <h2 className="text-lg font-bold text-gray-900">TCPonto</h2>
+              <h2 className="text-lg font-bold text-foreground">TCPonto</h2>
             </div>
           </div>
 
@@ -112,8 +112,8 @@ const EmployeeDrawer: React.FC<EmployeeDrawerProps> = ({ activeScreen, onScreenC
                         onClick={() => handleNavigate(item)}
                         className={`w-full flex items-center gap-3 px-3 py-3 text-left rounded-lg transition-colors ${
                           isActive 
-                            ? 'bg-blue-50 text-blue-600 border border-blue-200' 
-                            : 'hover:bg-gray-50 text-gray-700'
+                            ? 'bg-secondary/12 text-secondary border border-blue-200' 
+                            : 'hover:bg-muted/50 text-foreground'
                         }`}
                       >
                         <Icon className="h-5 w-5" />
@@ -131,7 +131,7 @@ const EmployeeDrawer: React.FC<EmployeeDrawerProps> = ({ activeScreen, onScreenC
               <button
                 onClick={handleSignOut}
                 disabled={isLoggingOut}
-                className="w-full flex items-center gap-3 px-3 py-3 text-left rounded-lg hover:bg-red-50 text-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex items-center gap-3 px-3 py-3 text-left rounded-lg hover:bg-destructive/12 text-danger-ink transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoggingOut ? (
                   <Loader2 className="h-5 w-5 animate-spin" />

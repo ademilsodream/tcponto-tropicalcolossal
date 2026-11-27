@@ -247,14 +247,14 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
 
   // Conteúdo principal
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-3">
-              <Clock className="w-6 h-6 text-blue-600" />
-              <h1 className="text-xl font-bold text-gray-900">Espelho Ponto</h1>
+              <Clock className="w-6 h-6 text-secondary" />
+              <h1 className="text-xl font-bold text-foreground">Espelho Ponto</h1>
             </div>
           </div>
         </div>
@@ -265,7 +265,7 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
         {/* Filters Header */}
         <div className="bg-white rounded-xl shadow-sm border p-4">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-lg font-semibold text-gray-900">Selecionar Período</span>
+            <span className="text-lg font-semibold text-foreground">Selecionar Período</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Seletor de Data Inicial */}
@@ -326,8 +326,8 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
           </div>
           {loading ? (
             <div className="p-6 text-center">
-              <Clock className="w-8 h-8 animate-spin text-blue-600 mx-auto mb-2" />
-              <span className="text-base">Carregando registros...</span>
+              <Clock className="w-8 h-8 animate-spin text-secondary mx-auto mb-2" />
+              <span className="text-base">A carregar registros…</span>
             </div>
           ) : allDaysInPeriod.length > 0 ? (
             <div className="space-y-3">
@@ -345,7 +345,7 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
                         ? "border-orange-300 bg-orange-50" 
                         : hasRecords 
                           ? "border-blue-200 bg-blue-50" 
-                          : "border-gray-200 bg-gray-50"
+                          : "border-border bg-muted/50"
                     )}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -362,9 +362,9 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
 
                       {hasRecords && (
                         <div className="text-right shrink-0">
-                          <div className="flex items-center justify-end gap-1 text-sm text-gray-600">
+                          <div className="flex items-center justify-end gap-1 text-sm text-muted-foreground">
                             <Clock className="w-3.5 h-3.5" />
-                            <span className="font-semibold text-blue-600 tabular-nums">{formatHoursAsTime(dayTotals?.total || 0)}</span>
+                            <span className="font-semibold text-secondary tabular-nums">{formatHoursAsTime(dayTotals?.total || 0)}</span>
                             <span>trabalhadas</span>
                           </div>
                           {dayTotals && dayTotals.overtime > 0 && (
@@ -379,7 +379,7 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
                     {hasRecords ? (
                       <div className="mt-3 space-y-2">
                         {dayRecords.map((record) => (
-                          <div key={record.id} className="bg-white rounded-lg p-2.5 border border-gray-200">
+                          <div key={record.id} className="bg-white rounded-lg p-2.5 border border-border">
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                               {([
                                 { key: 'clock_in', label: 'Entrada', value: record.clock_in },
@@ -390,13 +390,13 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
                                 const locs: any = (record as any).locations;
                                 const obra: string | undefined = locs && typeof locs === 'object' ? locs[item.key]?.locationName : undefined;
                                 return (
-                                  <div key={item.label} className="rounded-md bg-gray-50 px-2 py-1.5">
-                                    <div className="text-[10px] uppercase tracking-wide text-gray-500">{item.label}</div>
-                                    <div className={cn('text-sm font-semibold tabular-nums', item.value ? 'text-gray-900' : 'text-gray-400')}>
+                                  <div key={item.label} className="rounded-md bg-muted/50 px-2 py-1.5">
+                                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{item.label}</div>
+                                    <div className={cn('text-sm font-semibold tabular-nums', item.value ? 'text-foreground' : 'text-muted-foreground/70')}>
                                       {item.value || '--:--'}
                                     </div>
                                     {item.value && (
-                                      <div className="text-[11px] text-gray-600 truncate" title={obra || ''}>
+                                      <div className="text-[11px] text-muted-foreground truncate" title={obra || ''}>
                                         {obra || 'Obra não informada'}
                                       </div>
                                     )}
@@ -404,20 +404,20 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
                                 );
                               })}
                             </div>
-                            <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center justify-between">
-                              <span className="text-xs text-gray-500">
+                            <div className="mt-2 pt-1.5 border-t border-border flex items-center justify-between">
+                              <span className="text-xs text-muted-foreground">
                                 {dayRecords.length > 1 ? 'Registro' : 'Total do dia'}
                               </span>
-                              <span className="text-sm font-bold text-blue-600 tabular-nums">{formatHoursAsTime(record.total_hours)}</span>
+                              <span className="text-sm font-bold text-secondary tabular-nums">{formatHoursAsTime(record.total_hours)}</span>
                             </div>
                           </div>
                         ))}
                         {dayRecords.length > 1 && (
-                          <p className="text-xs text-gray-500 text-right">{dayRecords.length} registro(s)</p>
+                          <p className="text-xs text-muted-foreground text-right">{dayRecords.length} registro(s)</p>
                         )}
                       </div>
                     ) : (
-                      <p className="text-sm text-gray-500 mt-2">
+                      <p className="text-sm text-muted-foreground mt-2">
                         {dayInfo.isWeekend ? 'Sem trabalho' : 'Sem registros'}
                       </p>
                     )}
@@ -426,8 +426,8 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
               })}
             </div>
           ) : (
-            <div className="p-6 text-center text-gray-600">
-              <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-400" />
+            <div className="p-6 text-center text-muted-foreground">
+              <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-muted-foreground/70" />
               <p className="text-base">Selecione um período para visualizar os registros.</p>
             </div>
           )}

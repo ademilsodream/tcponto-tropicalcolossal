@@ -310,11 +310,11 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
   if (loading || !profileLoaded) {
     return (
       <Card>
-        <CardContent className="p-6 text-center text-gray-600">
+        <CardContent className="p-6 text-center text-muted-foreground">
           <div className="flex items-center justify-center mb-2">
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-500"></div>
           </div>
-          Carregando resumo mensal...
+          A carregar resumo mensal…
         </CardContent>
       </Card>
     );
@@ -326,13 +326,13 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
   const progress = Math.min(100, Math.round((summary.totalHours / Math.max(1, summary.plannedHours)) * 100));
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Calendar className="w-6 h-6 text-blue-600" />
-            <h1 className="text-xl font-bold text-gray-900">Resumo Mensal</h1>
+            <Calendar className="w-6 h-6 text-secondary" />
+            <h1 className="text-xl font-bold text-foreground">Resumo Mensal</h1>
           </div>
         </div>
       </div>
@@ -367,12 +367,12 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
               <ChevronRight className="h-5 w-5" />
             </Button>
           </div>
-          <div className="text-base text-gray-600 text-center">{format(baseDate, 'MMMM yyyy', { locale: ptBR })}</div>
+          <div className="text-base text-muted-foreground text-center">{format(baseDate, 'MMMM yyyy', { locale: ptBR })}</div>
         </div>
 
         {/* Barra de progresso Trabalhadas vs Previstas */}
         <div className="bg-white rounded-xl shadow-sm border p-4">
-          <div className="flex items-center justify-between text-base text-gray-700 mb-2">
+          <div className="flex items-center justify-between text-base text-foreground mb-2">
             <span className="font-medium">Progresso do mês</span>
             <span className="font-bold">{formatHoursAsTime(summary.totalHours)} / {formatHoursAsTime(summary.plannedHours)}</span>
           </div>
@@ -387,44 +387,44 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
                 <Briefcase className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase font-medium">Dias trabalhados</p>
-                <p className="text-2xl font-bold text-gray-900">{summary.workingDays}</p>
+                <p className="text-sm text-muted-foreground uppercase font-medium">Dias trabalhados</p>
+                <p className="text-2xl font-bold text-foreground">{summary.workingDays}</p>
               </div>
             </div>
           </div>
 
           <div className="p-4 bg-white rounded-xl shadow-sm border">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-green-50 text-green-600">
+              <div className="p-3 rounded-lg bg-success/15 text-success-ink">
                 <Clock9 className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase font-medium">Horas trabalhadas</p>
-                <p className="text-2xl font-bold text-gray-900">{formatHoursAsTime(summary.totalHours)}</p>
+                <p className="text-sm text-muted-foreground uppercase font-medium">Horas trabalhadas</p>
+                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.totalHours)}</p>
               </div>
             </div>
           </div>
 
           <div className="p-4 bg-white rounded-xl shadow-sm border">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-blue-50 text-blue-600">
+              <div className="p-3 rounded-lg bg-secondary/12 text-secondary">
                 <AlarmClock className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase font-medium">Horas previstas</p>
-                <p className="text-2xl font-bold text-gray-900">{formatHoursAsTime(summary.plannedHours)}</p>
+                <p className="text-sm text-muted-foreground uppercase font-medium">Horas previstas</p>
+                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.plannedHours)}</p>
               </div>
             </div>
           </div>
 
           <div className="p-4 bg-white rounded-xl shadow-sm border">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-orange-50 text-orange-600">
+              <div className="p-3 rounded-lg bg-warning/15 text-warning-ink">
                 <AlarmClock className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase font-medium">Horas extras</p>
-                <p className="text-2xl font-bold text-gray-900">{formatHoursAsTime(summary.overtimeHours)}</p>
+                <p className="text-sm text-muted-foreground uppercase font-medium">Horas extras</p>
+                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.overtimeHours)}</p>
               </div>
             </div>
           </div>
@@ -435,8 +435,8 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
                 <Coffee className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase font-medium">Horas de almoço</p>
-                <p className="text-2xl font-bold text-gray-900">{formatHoursAsTime(summary.lunchHours)}</p>
+                <p className="text-sm text-muted-foreground uppercase font-medium">Horas de almoço</p>
+                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.lunchHours)}</p>
               </div>
             </div>
           </div>

@@ -72,7 +72,7 @@ export const AdvancedLocationControls: React.FC<AdvancedLocationControlsProps> =
   };
 
   const getStatusIcon = () => {
-    if (isValidating) return <Loader2 className="w-5 h-5 text-blue-600 animate-spin" />;
+    if (isValidating) return <Loader2 className="w-5 h-5 text-secondary animate-spin" />;
     if (canRegister) return <CheckCircle className="w-5 h-5 text-green-600" />;
     return <AlertTriangle className="w-5 h-5 text-red-600" />;
   };
@@ -100,7 +100,7 @@ export const AdvancedLocationControls: React.FC<AdvancedLocationControlsProps> =
             <div className="flex-1">
               <div className="font-medium">{getStatusText()}</div>
               {currentLocation && (
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-muted-foreground">
                   📍 {currentLocation}
                 </div>
               )}
@@ -242,7 +242,7 @@ export const AdvancedLocationControls: React.FC<AdvancedLocationControlsProps> =
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="space-y-2 mt-2">
-              <div className="bg-gray-50 p-3 rounded-lg text-xs space-y-2">
+              <div className="bg-muted/50 p-3 rounded-lg text-xs space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <Badge variant="outline" className="mb-1">Tentativas</Badge>

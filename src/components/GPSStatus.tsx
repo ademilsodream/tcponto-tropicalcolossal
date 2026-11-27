@@ -50,7 +50,7 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
   };
 
   const getAccuracyIcon = () => {
-    if (isCalibrating) return <Loader2 className="w-5 h-5 animate-spin text-blue-500" />;
+    if (isCalibrating) return <Loader2 className="w-5 h-5 animate-spin text-secondary" />;
     if (isHighAccuracy) return <CheckCircle className="w-5 h-5 text-green-600" />;
     if (isMediumAccuracy) return <AlertCircle className="w-5 h-5 text-yellow-600" />;
     return <AlertTriangle className="w-5 h-5 text-red-600" />;
@@ -86,7 +86,7 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
           value={percentage} 
           className={`h-3 ${isWithinRange ? 'bg-green-100' : 'bg-red-100'}`}
         />
-        <div className="text-xs text-gray-600 mt-1 text-center">
+        <div className="text-xs text-muted-foreground mt-1 text-center">
           {isWithinRange 
             ? `✅ Dentro do range permitido (${Math.round(adaptiveRange - distance)}m de margem)`
             : `❌ Fora do range (${Math.round(distance - adaptiveRange)}m excedido)`
@@ -101,8 +101,8 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
       <CardContent className="p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
-            <MapPin className="w-5 h-5 text-blue-600" />
-            <span className="font-semibold text-gray-800">Status do GPS</span>
+            <MapPin className="w-5 h-5 text-secondary" />
+            <span className="font-semibold text-foreground">Status do GPS</span>
           </div>
           <div className="flex items-center space-x-2">
             {getAccuracyIcon()}
@@ -114,7 +114,7 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
           </div>
         </div>
 
-        <div className="text-xs text-gray-600 mb-3 text-center">
+        <div className="text-xs text-muted-foreground mb-3 text-center">
           {getAccuracyDescription()}
         </div>
 
@@ -126,7 +126,7 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
               <span>{Math.round(calibration.calibrationProgress)}%</span>
             </div>
             <Progress value={calibration.calibrationProgress} className="h-2" />
-            <div className="text-xs text-gray-500 mt-1 text-center">
+            <div className="text-xs text-muted-foreground mt-1 text-center">
               Amostras coletadas: {calibration.samples?.length || 0}/8
             </div>
           </div>
@@ -134,7 +134,7 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
 
         {/* Informações de localização detalhadas */}
         {location && !isCalibrating && (
-          <div className="bg-gray-50 rounded-lg p-3 mb-3 text-xs">
+          <div className="bg-muted/50 rounded-lg p-3 mb-3 text-xs">
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <span className="font-medium">Latitude:</span>
@@ -180,7 +180,7 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
               <TooltipContent>
                 <div className="text-center">
                   <p className="font-medium">Calibração de GPS</p>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     Coleta 8 amostras em 12 segundos para máxima precisão
                   </p>
                 </div>

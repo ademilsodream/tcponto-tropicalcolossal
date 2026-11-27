@@ -94,7 +94,7 @@ const DebugPanel: React.FC = () => {
           <ScrollArea className="h-64">
             <div className="space-y-1">
               {logs.length === 0 ? (
-                <p className="text-sm text-gray-500 text-center py-4">Nenhum log disponível</p>
+                <p className="text-sm text-muted-foreground text-center py-4">Nenhum log disponível</p>
               ) : (
                 logs.slice(-20).reverse().map((log, index) => {
                   try {
@@ -103,7 +103,7 @@ const DebugPanel: React.FC = () => {
                       <div key={index} className={`text-xs p-2 rounded border-l-2 ${
                         parsed.level === 'ERROR' ? 'bg-red-50 border-red-500 text-red-700' :
                         parsed.level === 'WARN' ? 'bg-yellow-50 border-yellow-500 text-yellow-700' :
-                        'bg-gray-50 border-gray-300 text-gray-700'
+                        'bg-muted/50 border-border text-foreground'
                       }`}>
                         <div className="flex justify-between items-start">
                           <span className="font-mono text-xs">{new Date(parsed.timestamp).toLocaleTimeString()}</span>
@@ -121,7 +121,7 @@ const DebugPanel: React.FC = () => {
                       </div>
                     );
                   } catch {
-                    return <div key={index} className="text-xs p-2 bg-gray-50 rounded">{log}</div>;
+                    return <div key={index} className="text-xs p-2 bg-muted/50 rounded">{log}</div>;
                   }
                 })
               )}

@@ -18,7 +18,15 @@ const config: Config = {
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+			},
 			colors: {
+				navy: 'hsl(var(--navy))',
+				teal: { DEFAULT: 'hsl(var(--accent))', ink: 'hsl(var(--teal-ink))' },
+				success: { DEFAULT: 'hsl(var(--success))', ink: 'hsl(var(--success-ink))' },
+				warning: { DEFAULT: 'hsl(var(--warning))', ink: 'hsl(var(--warning-ink))' },
+				danger: { DEFAULT: 'hsl(var(--destructive))', ink: 'hsl(var(--danger-ink))' },
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

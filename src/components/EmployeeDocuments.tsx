@@ -13,11 +13,11 @@ import { DocumentUploadDialog } from "./DocumentUploadDialog";
 
 const iconsByType: Record<string, React.ReactNode> = {
   pdf: <FileText className="w-6 h-6 text-red-600" />,
-  doc: <FileText className="w-6 h-6 text-blue-600" />,
-  docx: <FileText className="w-6 h-6 text-blue-600" />,
+  doc: <FileText className="w-6 h-6 text-secondary" />,
+  docx: <FileText className="w-6 h-6 text-secondary" />,
   xls: <FileText className="w-6 h-6 text-green-600" />,
   xlsx: <FileText className="w-6 h-6 text-green-600" />,
-  default: <FileText className="w-6 h-6 text-gray-500" />,
+  default: <FileText className="w-6 h-6 text-muted-foreground" />,
 };
 
 function getFileExtension(filename: string) {
@@ -113,13 +113,13 @@ export default function EmployeeDocuments() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Folder className="w-6 h-6 text-blue-600" />
-            <h1 className="text-xl font-bold text-gray-900">Documentos</h1>
+            <Folder className="w-6 h-6 text-secondary" />
+            <h1 className="text-xl font-bold text-foreground">Documentos</h1>
           </div>
           <DocumentUploadDialog onUploadSuccess={refetch} />
         </div>
@@ -167,7 +167,7 @@ export default function EmployeeDocuments() {
           {loading && (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="animate-spin w-8 h-8 mr-3" />
-              <span className="text-base">Carregando documentos...</span>
+              <span className="text-base">A carregar documentos…</span>
             </div>
           )}
           
@@ -176,22 +176,22 @@ export default function EmployeeDocuments() {
           )}
           
           {!loading && filteredDocuments.length === 0 && (
-            <div className="py-12 text-center text-gray-600">
-              <Folder className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <div className="py-12 text-center text-muted-foreground">
+              <Folder className="w-16 h-16 mx-auto mb-4 text-muted-foreground/70" />
               <p className="text-base">Nenhum documento encontrado.</p>
             </div>
           )}
           
           <div className="space-y-4">
             {filteredDocuments.map((doc) => (
-              <div key={doc.id} className="border-2 border-gray-200 p-4 rounded-xl bg-gray-50 flex gap-4 items-start">
+              <div key={doc.id} className="border-2 border-border p-4 rounded-xl bg-muted/50 flex gap-4 items-start">
                 <div className="flex-shrink-0">
                   {iconsByType[getFileExtension(doc.file_name)] ?? iconsByType.default}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="font-bold text-base mb-1">{doc.title}</div>
-                  <div className="text-sm text-gray-600 mb-2">{doc.category || "Sem categoria"}</div>
-                  <div className="text-sm text-gray-500 mb-2">
+                  <div className="text-sm text-muted-foreground mb-2">{doc.category || "Sem categoria"}</div>
+                  <div className="text-sm text-muted-foreground mb-2">
                     {new Date(doc.uploaded_at).toLocaleDateString()} 
                     {doc.expires_at && (
                       <>
@@ -200,7 +200,7 @@ export default function EmployeeDocuments() {
                       </>
                     )}
                   </div>
-                  <div className="text-sm text-gray-700 line-clamp-2 mb-3">
+                  <div className="text-sm text-foreground line-clamp-2 mb-3">
                     {doc.description}
                   </div>
                   <div className="flex items-center justify-between">

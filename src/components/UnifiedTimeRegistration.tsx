@@ -137,7 +137,7 @@ const LiveClock: React.FC = React.memo(() => {
   }, []);
   return (
     <div className="mb-4">
-      <div className="text-base text-gray-600">{format(now, "EEE, dd MMM yyyy", { locale: ptBR })}</div>
+      <div className="text-base text-muted-foreground">{format(now, "EEE, dd MMM yyyy", { locale: ptBR })}</div>
       <div className="text-3xl font-bold tracking-wide mt-1">{format(now, 'HH:mm:ss')}</div>
     </div>
   );
@@ -599,13 +599,13 @@ const UnifiedTimeRegistration: React.FC = () => {
   const buttonDisabled = isRegistering || (cooldownEndTime !== null && cooldownEndTime > Date.now());
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Clock className="w-6 h-6 text-blue-600" />
-            <h1 className="text-xl font-bold text-gray-900">Registro de Ponto</h1>
+            <Clock className="w-6 h-6 text-secondary" />
+            <h1 className="text-xl font-bold text-foreground">Registro de Ponto</h1>
           </div>
           <div className="flex items-center gap-2">
             {!online && (
@@ -636,8 +636,8 @@ const UnifiedTimeRegistration: React.FC = () => {
         {/* Cartão principal - funcionário, relógio, ação */}
         <div className="w-full bg-white/90 rounded-xl shadow-sm px-4 py-4">
           <div className="mb-3">
-            <div className="uppercase text-xs text-gray-500 font-medium">Funcionário</div>
-            <div className="text-base font-semibold text-gray-900">{profile?.name || user?.email}</div>
+            <div className="uppercase text-xs text-muted-foreground font-medium">Funcionário</div>
+            <div className="text-base font-semibold text-foreground">{profile?.name || user?.email}</div>
           </div>
 
           {/* Data e hora */}
@@ -663,7 +663,7 @@ const UnifiedTimeRegistration: React.FC = () => {
 
           {/* Cooldown */}
           {remainingCooldown !== null && (
-            <div className="mb-4 text-center text-sm text-gray-600">
+            <div className="mb-4 text-center text-sm text-muted-foreground">
               Aguarde {formatRemaining(remainingCooldown)} para novo registro
             </div>
           )}
@@ -688,7 +688,7 @@ const UnifiedTimeRegistration: React.FC = () => {
           />
 
           {!isRemote && location && (
-            <div className="mt-3 text-xs text-gray-500">
+            <div className="mt-3 text-xs text-muted-foreground">
               {validationResult?.closestLocation?.name
                 ? `${validationResult.closestLocation.name} · ${Math.round(validationResult?.distance ?? 0)} m`
                 : `${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}`}

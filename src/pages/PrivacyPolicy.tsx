@@ -9,7 +9,7 @@ const PrivacyPolicy = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
+    <div className="min-h-screen bg-muted/50 p-4">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
           <Button
@@ -25,11 +25,11 @@ const PrivacyPolicy = () => {
         <Card>
           <CardHeader className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <Shield className="h-8 w-8 text-blue-600 mr-2" />
+              <Shield className="h-8 w-8 text-secondary mr-2" />
               <CardTitle className="text-3xl font-bold">Política de Privacidade</CardTitle>
             </div>
-            <p className="text-gray-600">TCPonto - Sistema de Controle de Ponto</p>
-            <p className="text-sm text-gray-500">Última atualização: Janeiro de 2025</p>
+            <p className="text-muted-foreground">TCPonto - Sistema de Controle de Ponto</p>
+            <p className="text-sm text-muted-foreground">Última atualização: Janeiro de 2025</p>
           </CardHeader>
 
           <CardContent className="prose max-w-none">

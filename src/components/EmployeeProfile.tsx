@@ -255,9 +255,9 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 p-4">
+      <div className="min-h-screen bg-background p-4">
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+          <Loader2 className="w-8 h-8 animate-spin text-secondary" />
         </div>
       </div>
     );
@@ -265,18 +265,18 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 p-4">
+      <div className="min-h-screen bg-background p-4">
         <div className="text-center">
-          <p className="text-gray-600">Perfil não encontrado</p>
+          <p className="text-muted-foreground">Perfil não encontrado</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {onBack && (
@@ -284,8 +284,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             )}
-            <User className="w-6 h-6 text-blue-600" />
-            <h1 className="text-xl font-bold text-gray-900">Meu Perfil</h1>
+            <User className="w-6 h-6 text-secondary" />
+            <h1 className="text-xl font-bold text-foreground">Meu Perfil</h1>
           </div>
           {!isEditing && (
             <Button
@@ -308,7 +308,7 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
           <CardContent className="p-6">
             <div className="flex flex-col items-center space-y-4">
               <div className="relative">
-                                 <div className="w-24 h-24 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center">
+                                 <div className="w-24 h-24 rounded-full overflow-hidden bg-muted flex items-center justify-center">
                    {profile.photo ? (
                      <img
                        src={profile.photo}
@@ -316,7 +316,7 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                        className="w-full h-full object-cover"
                      />
                    ) : (
-                     <User className="w-12 h-12 text-gray-400" />
+                     <User className="w-12 h-12 text-muted-foreground/70" />
                    )}
                  </div>
                 {isEditing && (
@@ -333,7 +333,7 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                 )}
               </div>
               {isUploadingPhoto && (
-                <div className="flex items-center gap-2 text-sm text-gray-600">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Loader2 className="w-4 h-4 animate-spin" />
                   Fazendo upload...
                 </div>
@@ -359,8 +359,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     className="h-12 text-base"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.name}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.name}</span>
                   </div>
                 )}
               </div>
@@ -377,8 +377,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     placeholder="Email"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.email}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.email}</span>
                   </div>
                 )}
               </div>
@@ -394,8 +394,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     placeholder="Telefone"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.phone || 'Não informado'}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.phone || 'Não informado'}</span>
                   </div>
                 )}
               </div>
@@ -411,8 +411,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     className="h-12 text-base"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">
                       {profile.birth_date ? format(new Date(profile.birth_date), 'dd/MM/yyyy', { locale: ptBR }) : 'Não informado'}
                     </span>
                   </div>
@@ -432,8 +432,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     </SelectContent>
                   </Select>
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">
                       {profile.gender === 'masculino' ? 'Masculino' : profile.gender === 'feminino' ? 'Feminino' : 'Não informado'}
                     </span>
                   </div>
@@ -451,8 +451,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     placeholder="NIF"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.nif || 'Não informado'}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.nif || 'Não informado'}</span>
                   </div>
                 )}
               </div>
@@ -468,8 +468,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     placeholder="NISS"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.niss || 'Não informado'}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.niss || 'Não informado'}</span>
                   </div>
                 )}
               </div>
@@ -485,8 +485,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     placeholder="Endereço completo"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.address || 'Não informado'}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.address || 'Não informado'}</span>
                   </div>
                 )}
               </div>
@@ -502,8 +502,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     placeholder="Cidade"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.city || 'Não informado'}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.city || 'Não informado'}</span>
                   </div>
                 )}
               </div>
@@ -519,8 +519,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
                     placeholder="Código postal"
                   />
                 ) : (
-                  <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                    <span className="text-gray-900">{profile.postal_code || 'Não informado'}</span>
+                  <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                    <span className="text-foreground">{profile.postal_code || 'Não informado'}</span>
                   </div>
                 )}
               </div>
@@ -537,8 +537,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Data de Admissão</Label>
-                <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                  <span className="text-gray-900">
+                <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                  <span className="text-foreground">
                     {profile.admission_date ? format(new Date(profile.admission_date), 'dd/MM/yyyy', { locale: ptBR }) : 'Não informado'}
                   </span>
                 </div>
@@ -546,8 +546,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
 
               <div className="space-y-2">
                 <Label>Departamento</Label>
-                <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                  <span className="text-gray-900">
+                <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                  <span className="text-foreground">
                     {profile.departments?.name || 'Não informado'}
                   </span>
                 </div>
@@ -555,8 +555,8 @@ const EmployeeProfile: React.FC<EmployeeProfileProps> = ({ onBack }) => {
 
               <div className="space-y-2">
                 <Label>Função</Label>
-                <div className="h-12 px-3 py-2 bg-gray-50 rounded-md flex items-center">
-                  <span className="text-gray-900">
+                <div className="h-12 px-3 py-2 bg-muted/50 rounded-md flex items-center">
+                  <span className="text-foreground">
                     {profile.job_functions?.name || 'Não informado'}
                   </span>
                 </div>

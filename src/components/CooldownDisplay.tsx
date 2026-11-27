@@ -13,7 +13,7 @@ export const CooldownDisplay: React.FC<CooldownDisplayProps> = ({
   if (remainingCooldown === null || remainingCooldown <= 0) return null;
 
   return (
-    <div className="text-center text-sm text-gray-600 mt-2">
+    <div className="text-center text-sm text-muted-foreground mt-2">
       Próximo registro disponível em: {formatRemainingTime(remainingCooldown)}
     </div>
   );

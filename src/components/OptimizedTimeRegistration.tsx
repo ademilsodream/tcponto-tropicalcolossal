@@ -612,12 +612,12 @@ const OptimizedTimeRegistrationComponent = React.memo(() => {
   // Tratamento de erros
   if (locationError) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-muted/50 flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="p-6 text-center">
             <MapPin className="w-12 h-12 text-red-500 mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">Erro de Localização</h3>
-            <p className="text-gray-600 mb-4">
+            <p className="text-muted-foreground mb-4">
               Erro ao obter localização. Verifique as permissões do navegador.
             </p>
             <Button onClick={() => window.location.reload()}>
@@ -633,14 +633,14 @@ const OptimizedTimeRegistrationComponent = React.memo(() => {
     return (
       <div className="flex items-center justify-center p-8 min-h-screen">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        <span className="ml-2">Carregando...</span>
+        <span className="ml-2">A carregar…</span>
       </div>
     );
   }
 
   // Layout principal
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center p-4 pt-8">
+    <div className="min-h-screen bg-muted/50 flex flex-col items-center p-4 pt-8">
       <div className="w-full max-w-md mb-6 pl-20 sm:pl-16">
       </div>
 
@@ -669,7 +669,7 @@ const OptimizedTimeRegistrationComponent = React.memo(() => {
           />
 
           {(locationLoading || calibration.isCalibrating) && (
-            <div className="text-center py-4 text-blue-600">
+            <div className="text-center py-4 text-secondary">
               <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2" />
               <div className="text-sm">
                 {calibration.isCalibrating ? 'Calibrando GPS...' : 'Obtendo localização...'}
@@ -682,7 +682,7 @@ const OptimizedTimeRegistrationComponent = React.memo(() => {
               <Button
                 onClick={() => handleTimeAction(nextAction)}
                 disabled={isRegistrationButtonDisabled}
-                className="w-full h-12 sm:h-14 text-base sm:text-lg font-semibold bg-[#10C6B4] hover:bg-[#10C6B4]/90 text-white touch-manipulation disabled:bg-gray-400"
+                className="w-full h-12 sm:h-14 text-base sm:text-lg font-semibold bg-accent hover:bg-accent/90 text-navy touch-manipulation disabled:bg-gray-400"
               >
                 <Clock className="w-5 h-5 mr-2" />
                 {submitting ? (
@@ -728,7 +728,7 @@ const OptimizedTimeRegistrationComponent = React.memo(() => {
               <div className="text-green-600 font-semibold mb-2">
                 ✅ Todos os registros concluídos!
               </div>
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-muted-foreground">
                 Tenha um ótimo resto do dia, {userDisplayName}!
               </div>
             </div>

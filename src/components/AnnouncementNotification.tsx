@@ -25,25 +25,25 @@ const priorityConfig = {
   low: {
     icon: Info,
     color: 'bg-blue-50 border-blue-200 text-blue-800',
-    badgeColor: 'bg-blue-100 text-blue-800',
+    badgeColor: 'bg-secondary/12 text-secondary',
     title: 'Informação'
   },
   normal: {
     icon: Bell,
-    color: 'bg-gray-50 border-gray-200 text-gray-800',
-    badgeColor: 'bg-gray-100 text-gray-800',
+    color: 'bg-muted/50 border-border text-foreground',
+    badgeColor: 'bg-muted text-foreground',
     title: 'Aviso'
   },
   high: {
     icon: AlertTriangle,
     color: 'bg-yellow-50 border-yellow-200 text-yellow-800',
-    badgeColor: 'bg-yellow-100 text-yellow-800',
+    badgeColor: 'bg-warning/15 text-warning-ink',
     title: 'Importante'
   },
   urgent: {
     icon: AlertCircle,
     color: 'bg-red-50 border-red-200 text-red-800',
-    badgeColor: 'bg-red-100 text-red-800',
+    badgeColor: 'bg-destructive/12 text-danger-ink',
     title: 'Urgente'
   }
 };
@@ -104,7 +104,7 @@ export const AnnouncementNotification: React.FC<AnnouncementNotificationProps> =
   if (loading) {
     return (
       <div className="animate-pulse">
-        <div className="h-16 bg-gray-100 rounded-lg mb-2"></div>
+        <div className="h-16 bg-muted rounded-lg mb-2"></div>
       </div>
     );
   }
@@ -118,8 +118,8 @@ export const AnnouncementNotification: React.FC<AnnouncementNotificationProps> =
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Bell className="w-5 h-5 text-blue-600" />
-          <h3 className="text-lg font-semibold text-gray-900">Anúncios</h3>
+          <Bell className="w-5 h-5 text-secondary" />
+          <h3 className="text-lg font-semibold text-foreground">Anúncios</h3>
           <Badge variant="secondary" className="text-xs">
             {activeAnnouncements.length}
           </Badge>
@@ -129,7 +129,7 @@ export const AnnouncementNotification: React.FC<AnnouncementNotificationProps> =
             variant="ghost"
             size="sm"
             onClick={() => setShowAll(!showAll)}
-            className="text-sm text-blue-600 hover:text-blue-700"
+            className="text-sm text-secondary hover:text-secondary"
           >
             {showAll ? 'Ver menos' : 'Ver todos'}
           </Button>

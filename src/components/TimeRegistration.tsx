@@ -68,12 +68,12 @@ const TimeRegistration = () => {
 
   if (!hasAccess) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
         <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-6 text-center">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Acesso Negado</h2>
-          <p className="text-gray-600 mb-4">Você não tem permissão para registrar ponto neste sistema.</p>
-          <p className="text-sm text-gray-500">Entre em contato com o RH para mais informações.</p>
+          <h2 className="text-xl font-bold text-foreground mb-2">Acesso Negado</h2>
+          <p className="text-muted-foreground mb-4">Você não tem permissão para registrar ponto neste sistema.</p>
+          <p className="text-sm text-muted-foreground">Entre em contato com o RH para mais informações.</p>
         </div>
       </div>
     );
@@ -81,17 +81,17 @@ const TimeRegistration = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center space-y-4">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <span className="text-lg font-medium">Carregando...</span>
+          <span className="text-lg font-medium">A carregar…</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       <div className="p-4 space-y-4">
         <TimeRegistrationHeader currentTime={currentTime} />
         <ShiftValidationInfo currentShiftMessage={shiftValidation.currentShiftMessage} />

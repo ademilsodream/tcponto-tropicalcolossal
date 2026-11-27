@@ -329,7 +329,7 @@ export default function EmployeeTools() {
     <div className="max-w-2xl mx-auto p-4 space-y-4 pb-24">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
-          <Wrench className="h-6 w-6 text-blue-600" />
+          <Wrench className="h-6 w-6 text-secondary" />
           <h1 className="text-xl font-bold">Ferramentas</h1>
         </div>
         <div className="flex items-center gap-2 flex-wrap">

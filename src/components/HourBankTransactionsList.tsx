@@ -32,7 +32,7 @@ const HourBankTransactionsList: React.FC<HourBankTransactionsListProps> = ({
     switch (type) {
       case 'ACUMULO': return <TrendingUp className="w-4 h-4 text-green-600" />;
       case 'DESCONTO': return <TrendingDown className="w-4 h-4 text-red-600" />;
-      case 'AJUSTE_MANUAL': return <User className="w-4 h-4 text-blue-600" />;
+      case 'AJUSTE_MANUAL': return <User className="w-4 h-4 text-secondary" />;
       case 'EXPIRACAO': return <Calendar className="w-4 h-4 text-orange-600" />;
       default: return <Clock className="w-4 h-4" />;
     }
@@ -40,11 +40,11 @@ const HourBankTransactionsList: React.FC<HourBankTransactionsListProps> = ({
 
   const getTransactionColor = (type: string) => {
     switch (type) {
-      case 'ACUMULO': return 'bg-green-100 text-green-800';
-      case 'DESCONTO': return 'bg-red-100 text-red-800';
-      case 'AJUSTE_MANUAL': return 'bg-blue-100 text-blue-800';
-      case 'EXPIRACAO': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'ACUMULO': return 'bg-success/15 text-success-ink';
+      case 'DESCONTO': return 'bg-destructive/12 text-danger-ink';
+      case 'AJUSTE_MANUAL': return 'bg-secondary/12 text-secondary';
+      case 'EXPIRACAO': return 'bg-warning/15 text-warning-ink';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -120,9 +120,9 @@ const HourBankTransactionsList: React.FC<HourBankTransactionsListProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Ajustes Manuais</p>
-                <p className="text-xl font-bold text-blue-600">{formatHours(summary.manual)}</p>
+                <p className="text-xl font-bold text-secondary">{formatHours(summary.manual)}</p>
               </div>
-              <User className="w-6 h-6 text-blue-600" />
+              <User className="w-6 h-6 text-secondary" />
             </div>
           </CardContent>
         </Card>

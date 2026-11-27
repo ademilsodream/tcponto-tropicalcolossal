@@ -93,7 +93,7 @@ export const TimeRegistrationButtons: React.FC<TimeRegistrationButtonsProps> = (
         disabled={isRegistrationButtonDisabled || !canRegisterAtCurrentLocation}
         className={`w-full h-12 sm:h-14 text-base sm:text-lg font-semibold touch-manipulation ${
           isAllowedByShift && canRegisterAtCurrentLocation
-            ? 'bg-[#10C6B4] hover:bg-[#10C6B4]/90 text-white'
+            ? 'bg-accent hover:bg-accent/90 text-navy'
             : 'bg-yellow-500 hover:bg-yellow-600 text-white'
         }`}
       >

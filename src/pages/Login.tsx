@@ -99,7 +99,7 @@ const Login = () => {
   // Mostrar loading enquanto verifica autenticação
   if (authLoading) {
     return (
-      <div className="min-h-screen w-full bg-[#021B40] flex items-center justify-center">
+      <div className="min-h-screen w-full bg-navy flex items-center justify-center">
         <div className="text-center">
           <Clock className="w-8 h-8 animate-spin mx-auto mb-4 text-white" />
           <p className="text-white">Verificando autenticação...</p>
@@ -109,7 +109,7 @@ const Login = () => {
   }
 
   return (
-    <div className="overflow-auto min-h-screen h-screen w-full bg-[#021B40] flex flex-col justify-center p-4">
+    <div className="overflow-auto min-h-screen h-screen w-full bg-navy flex flex-col justify-center p-4">
       <div className="w-full max-w-md flex-1 flex flex-col justify-center mx-auto">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
@@ -171,9 +171,9 @@ const Login = () => {
                     disabled={isLoading}
                   >
                     {showPassword ? (
-                      <EyeOff className="h-5 w-5 text-gray-500" />
+                      <EyeOff className="h-5 w-5 text-muted-foreground" />
                     ) : (
-                      <Eye className="h-5 w-5 text-gray-500" />
+                      <Eye className="h-5 w-5 text-muted-foreground" />
                     )}
                   </Button>
                 </div>
@@ -204,7 +204,7 @@ const Login = () => {
 
               <Button 
                 type="submit" 
-                className="w-full bg-[#021B40] hover:bg-[#021B40]/90 text-white h-12 text-base"
+                className="w-full bg-navy hover:bg-navy/90 text-white h-12 text-base"
                 disabled={isLoading}
               >
                 {isLoading ? (

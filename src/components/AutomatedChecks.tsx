@@ -79,8 +79,8 @@ const AutomatedChecks: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Verificações Automatizadas</h2>
-        <p className="text-gray-600">
+        <h2 className="text-2xl font-bold text-foreground mb-2">Verificações Automatizadas</h2>
+        <p className="text-muted-foreground">
           Execute verificações manuais do sistema de detecção de anomalias e processamento de notificações.
         </p>
       </div>
@@ -97,12 +97,12 @@ const AutomatedChecks: React.FC = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-blue-600" />
+              <Clock className="w-5 h-5 text-secondary" />
               Registros Incompletos
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Verifica funcionários com registros de ponto incompletos do dia anterior 
               e gera alertas e notificações conforme necessário.
             </p>
@@ -135,7 +135,7 @@ const AutomatedChecks: React.FC = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Detecta funcionários com mais de 2 horas extras no dia anterior 
               e envia alertas para promover equilíbrio work-life.
             </p>
@@ -170,7 +170,7 @@ const AutomatedChecks: React.FC = () => {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted-foreground">
             Processa todas as notificações pendentes na fila e as envia por email para os destinatários.
             Este processo normalmente é executado automaticamente, mas pode ser iniciado manualmente quando necessário.
           </p>

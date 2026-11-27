@@ -51,7 +51,7 @@ const HourBankSummaryCard: React.FC<HourBankSummaryCardProps> = ({
       <Card>
         <CardContent className="flex items-center justify-center p-8">
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-          <span className="ml-2">Carregando...</span>
+          <span className="ml-2">A carregar…</span>
         </CardContent>
       </Card>
     );
@@ -68,7 +68,7 @@ const HourBankSummaryCard: React.FC<HourBankSummaryCardProps> = ({
                 <p className="text-sm text-muted-foreground">Total de Horas</p>
                 <p className="text-2xl font-bold">{formatHours(getTotalBalance())}</p>
               </div>
-              <Clock className="w-8 h-8 text-blue-600" />
+              <Clock className="w-8 h-8 text-secondary" />
             </div>
           </CardContent>
         </Card>

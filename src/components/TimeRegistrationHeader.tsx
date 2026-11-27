@@ -12,10 +12,10 @@ export const TimeRegistrationHeader: React.FC<TimeRegistrationHeaderProps> = ({
 }) => {
   return (
     <div className="text-center mb-6">
-      <div className="text-gray-600 text-base sm:text-lg mb-2">
+      <div className="text-muted-foreground text-base sm:text-lg mb-2">
         {format(currentTime, "EEEE, dd 'de' MMMM", { locale: ptBR })}
       </div>
-      <div className="text-gray-900 text-4xl sm:text-6xl font-bold tracking-wider mb-4">
+      <div className="text-foreground text-4xl sm:text-6xl font-bold tracking-wider mb-4">
         {format(currentTime, 'HH:mm:ss')}
       </div>
     </div>

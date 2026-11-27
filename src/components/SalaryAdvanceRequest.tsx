@@ -191,10 +191,10 @@ const SalaryAdvanceRequest: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      case 'approved': return 'bg-green-100 text-green-800';
-      case 'rejected': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'pending': return 'bg-warning/15 text-warning-ink';
+      case 'approved': return 'bg-success/15 text-success-ink';
+      case 'rejected': return 'bg-destructive/12 text-danger-ink';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -219,13 +219,13 @@ const SalaryAdvanceRequest: React.FC = () => {
   const hasPendingRequest = requests.some(req => req.status === 'pending');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <DollarSign className="w-6 h-6 text-blue-600" />
-            <h1 className="text-xl font-bold text-gray-900">Vale Salarial</h1>
+            <DollarSign className="w-6 h-6 text-secondary" />
+            <h1 className="text-xl font-bold text-foreground">Vale Salarial</h1>
           </div>
         </div>
       </div>
@@ -235,7 +235,7 @@ const SalaryAdvanceRequest: React.FC = () => {
         {/* Nova Solicitação */}
         <div className="bg-white rounded-xl shadow-sm border p-4">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-gray-900">Nova Solicitação</h2>
+            <h2 className="text-lg font-bold text-foreground">Nova Solicitação</h2>
             {!showForm && !hasPendingRequest && (
               <Button onClick={() => setShowForm(true)} className="flex items-center gap-2 h-10">
                 <Plus className="w-4 h-4" />
@@ -247,8 +247,8 @@ const SalaryAdvanceRequest: React.FC = () => {
           {hasPendingRequest ? (
             <div className="text-center py-6">
               <Clock className="w-12 h-12 mx-auto mb-3 text-yellow-500" />
-              <p className="text-base text-gray-700 mb-2">Você já possui uma solicitação pendente.</p>
-              <p className="text-sm text-gray-600">Aguarde a análise para fazer uma nova solicitação.</p>
+              <p className="text-base text-foreground mb-2">Você já possui uma solicitação pendente.</p>
+              <p className="text-sm text-muted-foreground">Aguarde a análise para fazer uma nova solicitação.</p>
             </div>
           ) : showForm ? (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -302,8 +302,8 @@ const SalaryAdvanceRequest: React.FC = () => {
             </form>
           ) : (
             <div className="text-center py-6">
-              <DollarSign className="w-16 h-16 mx-auto mb-4 text-gray-400" />
-              <p className="text-base text-gray-700 mb-4">
+              <DollarSign className="w-16 h-16 mx-auto mb-4 text-muted-foreground/70" />
+              <p className="text-base text-foreground mb-4">
                 Solicite um vale salarial quando precisar de um adiantamento.
               </p>
               <Button onClick={() => setShowForm(true)} className="flex items-center gap-2 mx-auto h-12 text-base">
@@ -316,22 +316,22 @@ const SalaryAdvanceRequest: React.FC = () => {
 
         {/* Lista de Solicitações */}
         <div className="bg-white rounded-xl shadow-sm border p-4">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Minhas Solicitações</h2>
+          <h2 className="text-lg font-bold text-foreground mb-4">Minhas Solicitações</h2>
           
           {loading ? (
             <div className="text-center py-8">
-              <Clock className="w-12 h-12 animate-spin mx-auto mb-3 text-gray-400" />
-              <p className="text-base text-gray-600">Carregando solicitações...</p>
+              <Clock className="w-12 h-12 animate-spin mx-auto mb-3 text-muted-foreground/70" />
+              <p className="text-base text-muted-foreground">A carregar solicitações…</p>
             </div>
           ) : requests.length === 0 ? (
-            <div className="text-center py-8 text-gray-600">
-              <DollarSign className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <div className="text-center py-8 text-muted-foreground">
+              <DollarSign className="w-16 h-16 mx-auto mb-4 text-muted-foreground/70" />
               <p className="text-base">Você ainda não fez nenhuma solicitação de vale salarial.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {requests.map(request => (
-                <div key={request.id} className="border-2 border-gray-200 rounded-xl p-4 bg-gray-50">
+                <div key={request.id} className="border-2 border-border rounded-xl p-4 bg-muted/50">
                   <div className="flex items-start justify-between mb-4">
                     <div>
                       <div className="flex items-center gap-3 mb-2">
@@ -343,7 +343,7 @@ const SalaryAdvanceRequest: React.FC = () => {
                           {getStatusText(request.status)}
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-600 flex items-center gap-1">
+                      <p className="text-sm text-muted-foreground flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
                         Solicitado em {format(parseISO(request.requested_at), 'dd/MM/yyyy \'às\' HH:mm', { locale: ptBR })}
                       </p>
@@ -352,8 +352,8 @@ const SalaryAdvanceRequest: React.FC = () => {
 
                   <div className="space-y-3">
                     <div>
-                      <span className="text-sm font-medium text-gray-700">Justificativa:</span>
-                      <p className="text-base text-gray-800 mt-1">{request.reason}</p>
+                      <span className="text-sm font-medium text-foreground">Justificativa:</span>
+                      <p className="text-base text-foreground mt-1">{request.reason}</p>
                     </div>
 
                     {request.status === 'approved' && request.approved_amount && (
@@ -367,22 +367,22 @@ const SalaryAdvanceRequest: React.FC = () => {
 
                     {request.admin_notes && (
                       <div>
-                        <span className="text-sm font-medium text-gray-700">Observações do Administrador:</span>
-                        <p className="text-base text-gray-800 mt-1">{request.admin_notes}</p>
+                        <span className="text-sm font-medium text-foreground">Observações do Administrador:</span>
+                        <p className="text-base text-foreground mt-1">{request.admin_notes}</p>
                       </div>
                     )}
 
                     {request.payment_date && request.status === 'approved' && (
                       <div>
-                        <span className="text-sm font-medium text-gray-700">Data de Pagamento:</span>
-                        <p className="text-base text-gray-800 mt-1">
+                        <span className="text-sm font-medium text-foreground">Data de Pagamento:</span>
+                        <p className="text-base text-foreground mt-1">
                           {format(parseISO(request.payment_date), 'dd/MM/yyyy', { locale: ptBR })}
                         </p>
                       </div>
                     )}
 
                     {request.reviewed_at && (
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted-foreground">
                         Analisado em {format(parseISO(request.reviewed_at), 'dd/MM/yyyy \'às\' HH:mm', { locale: ptBR })}
                       </p>
                     )}

@@ -93,7 +93,7 @@ const UltraOptimizedEmployeeDashboard = React.memo(() => {
   }, [activeScreen, selectedDate, handleScreenChange]);
   
   return (
-    <div className="relative w-full min-h-screen bg-gray-50">
+    <div className="relative w-full min-h-screen bg-muted/50">
       {/* ✨ Drawer principal - sem lazy loading */}
       <EmployeeDrawer 
         activeScreen={activeScreen}

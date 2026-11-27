@@ -16,7 +16,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   // (só no arranque: num refresh em segundo plano os children continuam montados)
   if (shouldShowAuthSplash(isLoading, !!profile)) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <Clock className="w-8 h-8 animate-spin mx-auto mb-4 text-primary-600" />
           <p className="text-primary-600">Verificando autenticação e permissões...</p>
@@ -33,10 +33,10 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   // ✨ Se usuário logado mas sem perfil carregado ainda, aguardar
   if (!profile) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <Clock className="w-8 h-8 animate-spin mx-auto mb-4 text-primary-600" />
-          <p className="text-primary-600">Carregando perfil do usuário...</p>
+          <p className="text-primary-600">A carregar perfil do usuário…</p>
         </div>
       </div>
     );

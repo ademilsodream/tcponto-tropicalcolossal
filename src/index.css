@@ -4,14 +4,13 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    /* Cores TCPonto (as mesmas do TCRH): navy #021B40, azul #0984AD, turquesa #10C6B4 */
+    --background: 210 29% 97%;
+    --foreground: 216 94% 13%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: 216 94% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 216 94% 13%;
 
     --primary: 217 97% 13%;
     --primary-foreground: 0 0% 100%;
@@ -19,30 +18,39 @@
     --secondary: 196 90% 35%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 30% 94%;
+    --muted-foreground: 215 19% 35%;
 
     --accent: 174 83% 42%;
-    --accent-foreground: 0 0% 100%;
+    --accent-foreground: 216 94% 13%; /* texto navy sobre turquesa (contraste 8:1) */
+    --teal-ink: 174 78% 27%;
+    --navy: 216 94% 13%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* estados */
+    --success: 142 71% 45%;
+    --success-ink: 142 72% 29%;
+    --warning: 25 95% 53%;
+    --warning-ink: 26 90% 37%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --danger-ink: 0 72% 42%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217 97% 13%;
+    --border: 214 32% 90%;
+    --input: 214 32% 88%;
+    --ring: 196 90% 35%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 217 97% 13%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 174 83% 42%;
+    --sidebar-background: 216 94% 13%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 174 83% 42%;
+    --sidebar-primary-foreground: 216 94% 13%;
+    --sidebar-accent: 196 90% 35%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 196 90% 35%;
+    --sidebar-border: 216 94% 13%;
+    --sidebar-ring: 174 83% 42%;
   }
+
 
   .dark {
     --background: 222.2 84% 4.9%;
@@ -90,6 +98,17 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
+  }
+
+  td, th {
+    font-variant-numeric: tabular-nums;
   }
 }
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }

@@ -212,13 +212,13 @@ export default function VacationRequest() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
+      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Umbrella className="w-6 h-6 text-blue-600" />
-            <h1 className="text-xl font-bold text-gray-900">Solicitar Férias</h1>
+            <Umbrella className="w-6 h-6 text-secondary" />
+            <h1 className="text-xl font-bold text-foreground">Solicitar Férias</h1>
           </div>
         </div>
       </div>

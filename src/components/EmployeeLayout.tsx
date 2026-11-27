@@ -47,7 +47,7 @@ const EmployeeLayout: React.FC<EmployeeLayoutProps> = ({ children }) => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 w-full">
+    <div className="min-h-screen bg-background w-full">
       {/* Aviso de sessão */}
       <SessionWarning
         isVisible={sessionWarning}
@@ -70,19 +70,19 @@ const EmployeeLayout: React.FC<EmployeeLayoutProps> = ({ children }) => {
                 className="w-12 h-12 rounded-full" 
               />
               <div>
-                <h1 className="text-xl font-bold text-gray-900">TCPonto</h1>
+                <h1 className="text-xl font-bold text-foreground">TCPonto</h1>
               </div>
             </div>
       
             <div className="flex items-center justify-end space-x-2">
               <div className="text-right hidden sm:block">
-                <p className="text-base font-medium text-gray-900">{profile?.name || user?.email}</p>
+                <p className="text-base font-medium text-foreground">{profile?.name || user?.email}</p>
               </div>
               
               {/* Indicador de Anúncios */}
               {unreadCount > 0 && (
                 <div className="relative">
-                  <Bell className="w-5 h-5 text-blue-600" />
+                  <Bell className="w-5 h-5 text-secondary" />
                   <Badge 
                     variant="destructive" 
                     className="absolute -top-2 -right-2 h-5 w-5 p-0 text-xs flex items-center justify-center"
