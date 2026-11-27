@@ -46,11 +46,11 @@ export const MobileWorkerControls: React.FC<MobileWorkerControlsProps> = ({
         ) : currentLocation ? (
           <div className="text-sm">
             <div className={`font-medium ${canRegister ? 'text-green-600' : 'text-red-600'}`}>
-              📍 {currentLocation}
+              {currentLocation}
             </div>
             {hasLocationChanged && previousLocationName && (
               <div className="text-amber-600 text-xs mt-1">
-                ⚠️ Local alterado de: {previousLocationName}
+                Local alterado de: {previousLocationName}
               </div>
             )}
           </div>
@@ -128,7 +128,7 @@ export const MobileWorkerControls: React.FC<MobileWorkerControlsProps> = ({
       {hasLocationChanged && canRegister && (
         <div className="bg-blue-50 border border-blue-200 p-3 rounded-lg">
           <div className="text-sm text-blue-800">
-            <div className="font-medium mb-1">✅ Mudança de Local Detectada</div>
+            <div className="font-medium mb-1">Mudança de Local Detectada</div>
             <div className="text-xs">
               Você pode registrar o ponto normalmente. O sistema detectou que você mudou de local e autorizou o registro.
             </div>

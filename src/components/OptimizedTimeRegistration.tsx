@@ -713,7 +713,7 @@ const OptimizedTimeRegistrationComponent = React.memo(() => {
               {shiftValidation.hasShift && !shiftValidation.canRegisterPoint && !shiftValidation.loading && (
                 <div className="text-center text-sm mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
                   <div className="text-red-800 font-medium mb-1">
-                    🚫 Registro restrito
+                    Registro restrito
                   </div>
                   <div className="text-red-700 text-xs">
                     O registro de ponto está limitado aos horários do seu turno de trabalho
@@ -726,7 +726,7 @@ const OptimizedTimeRegistrationComponent = React.memo(() => {
           {!nextAction && (
             <div className="text-center py-4">
               <div className="text-green-600 font-semibold mb-2">
-                ✅ Todos os registros concluídos!
+                Todos os registros concluídos!
               </div>
               <div className="text-sm text-muted-foreground">
                 Tenha um ótimo resto do dia, {userDisplayName}!

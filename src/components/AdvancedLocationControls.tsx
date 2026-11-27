@@ -101,7 +101,7 @@ export const AdvancedLocationControls: React.FC<AdvancedLocationControlsProps> =
               <div className="font-medium">{getStatusText()}</div>
               {currentLocation && (
                 <div className="text-sm text-muted-foreground">
-                  📍 {currentLocation}
+                  {currentLocation}
                 </div>
               )}
             </div>
@@ -222,7 +222,7 @@ export const AdvancedLocationControls: React.FC<AdvancedLocationControlsProps> =
             <div className="flex items-center gap-2 text-green-800">
               <CheckCircle className="w-4 h-4" />
               <div className="text-sm">
-                <div className="font-medium">✅ Pronto para Registrar</div>
+                <div className="font-medium">Pronto para Registrar</div>
                 <div className="text-xs mt-1">
                   Sistema detectou mudança de local e autorizou o registro.
                 </div>
@@ -257,11 +257,11 @@ export const AdvancedLocationControls: React.FC<AdvancedLocationControlsProps> =
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <Badge variant="outline" className="mb-1">Calibração</Badge>
-                    <div>{debug.calibrationApplied ? '✅ Aplicada' : '❌ Não aplicada'}</div>
+                    <div>{debug.calibrationApplied ? 'Aplicada' : 'Não aplicada'}</div>
                   </div>
                   <div>
                     <Badge variant="outline" className="mb-1">Mudança</Badge>
-                    <div>{debug.changeDetected ? '🔄 Detectada' : '📍 Mesmo local'}</div>
+                    <div>{debug.changeDetected ? 'Detectada' : 'Mesmo local'}</div>
                   </div>
                 </div>
 

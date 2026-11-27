@@ -5,7 +5,7 @@ export const CompletionMessage: React.FC = () => {
   return (
     <div className="text-center py-4">
       <div className="text-green-600 font-semibold mb-2">
-        ✅ Todos os registros concluídos!
+        Todos os registros concluídos!
       </div>
       <div className="text-sm text-muted-foreground">
         Tenha um ótimo resto do dia!

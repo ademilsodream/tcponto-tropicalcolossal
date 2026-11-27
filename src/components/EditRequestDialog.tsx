@@ -39,7 +39,7 @@ export const EditRequestDialog: React.FC<EditRequestDialogProps> = ({
 }) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md p-6">
+      <DialogContent side="right" className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl">
             Solicitar Alteração - {editField ? fieldNames[editField] : ''}

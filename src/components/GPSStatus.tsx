@@ -88,8 +88,8 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
         />
         <div className="text-xs text-muted-foreground mt-1 text-center">
           {isWithinRange 
-            ? `✅ Dentro do range permitido (${Math.round(adaptiveRange - distance)}m de margem)`
-            : `❌ Fora do range (${Math.round(distance - adaptiveRange)}m excedido)`
+            ? `Dentro do range permitido (${Math.round(adaptiveRange - distance)}m de margem)`
+            : `Fora do range (${Math.round(distance - adaptiveRange)}m excedido)`
           }
         </div>
       </div>
@@ -203,7 +203,7 @@ export const GPSStatus: React.FC<GPSStatusProps> = ({
         {/* Dicas para melhorar precisão */}
         {isLowAccuracy && !isCalibrating && (
           <div className="mt-3 p-2 bg-yellow-50 border border-yellow-200 rounded text-xs">
-            <div className="font-medium text-yellow-800 mb-1">💡 Dicas para melhorar a precisão:</div>
+            <div className="font-medium text-yellow-800 mb-1">Dicas para melhorar a precisão:</div>
             <ul className="text-yellow-700 space-y-1">
               <li>• Vá para um local aberto (longe de prédios)</li>
               <li>• Aguarde alguns segundos para o GPS se estabilizar</li>

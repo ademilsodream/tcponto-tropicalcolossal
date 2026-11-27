@@ -115,7 +115,7 @@ const TimeRegistration = () => {
       )}
 
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="max-w-md p-6">
+        <DialogContent side="right" className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-xl">Solicitar Alteração - {editField ? fieldNames[editField] : ''}</DialogTitle>
           </DialogHeader>

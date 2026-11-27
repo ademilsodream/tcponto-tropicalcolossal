@@ -20,7 +20,7 @@ export const TimeDisplay: React.FC<TimeDisplayProps> = ({
     <>
       <div className="text-center mb-4">
         <div className="text-secondary text-xl sm:text-2xl font-semibold mb-1">
-          {greeting}, {userDisplayName}! 👋
+          {greeting}, {userDisplayName}!
         </div>
         <div className="text-muted-foreground text-sm sm:text-base">
           Pronto para registrar seu ponto?

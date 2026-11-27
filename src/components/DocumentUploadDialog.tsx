@@ -172,7 +172,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onUp
           Enviar Documento
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent side="right" className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold">Enviar Documento</DialogTitle>
         </DialogHeader>

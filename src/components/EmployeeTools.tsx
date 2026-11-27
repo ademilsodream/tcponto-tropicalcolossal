@@ -497,7 +497,7 @@ export default function EmployeeTools() {
           if (!open) resetTransferForm();
         }}
       >
-        <DialogContent>
+        <DialogContent side="right" className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Levar ferramenta para obra</DialogTitle>
           </DialogHeader>
@@ -570,7 +570,7 @@ export default function EmployeeTools() {
           if (!open) resetEmployeeTransferForm();
         }}
       >
-        <DialogContent>
+        <DialogContent side="right" className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Transferir ferramenta</DialogTitle>
           </DialogHeader>
