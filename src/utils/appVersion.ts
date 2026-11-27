@@ -1,6 +1,6 @@
 import { App } from '@capacitor/app';
 
-const FALLBACK_VERSION = import.meta.env.VITE_APP_VERSION ?? '5.1';
+const FALLBACK_VERSION = import.meta.env.VITE_APP_VERSION ?? '6.1';
 
 export async function getAppVersion(): Promise<string> {
   try {
