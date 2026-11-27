@@ -712,7 +712,7 @@ const UnifiedTimeRegistration: React.FC = () => {
   return (
     <div className="min-h-screen bg-background pb-8">
       {/* Topo: saudação, relógio e estado da ligação */}
-      <div className="bg-gradient-to-br from-navy via-[#062E5C] to-[#0A5878] px-4 pb-20 pt-4 text-white">
+      <div className="bg-gradient-to-br from-navy via-[#062E5C] to-[#0A5878] px-4 pb-20 pt-[max(1rem,env(safe-area-inset-top))] text-white">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-extrabold text-navy">
