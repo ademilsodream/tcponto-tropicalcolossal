@@ -17,6 +17,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils'; // Importar cn para classes condicionais
+import { MonthTabs } from '@/components/layout/MonthTabs';
 
 interface TimeRecord {
   id: string;
@@ -249,14 +250,15 @@ const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
+      <div className="bg-card shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-3">
               <Clock className="w-6 h-6 text-secondary" />
-              <h1 className="text-xl font-bold text-foreground">Espelho Ponto</h1>
+              <h1 className="text-xl font-bold text-foreground">Mês</h1>
             </div>
           </div>
+          <MonthTabs />
         </div>
       </div>
 

@@ -11,6 +11,7 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import EmployeeLayout from '@/components/EmployeeLayout';
 import UnifiedTimeRecordPage from '@/pages/UnifiedTimeRecordPage';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
+import PedidosPage from './pages/PedidosPage';
 
 // Telas secundárias carregadas sob demanda: o registro de ponto é o caminho
 // crítico e não deve esperar por gráficos, PDF ou leitor de QR.
@@ -55,6 +56,16 @@ function App() {
                 <Route path="/employee" element={<Navigate to="/" replace />} />
 
                 {/* Rotas reais do menu */}
+                <Route
+                  path="/pedidos"
+                  element={
+                    <ProtectedRoute>
+                      <EmployeeLayout>
+                        <PedidosPage />
+                      </EmployeeLayout>
+                    </ProtectedRoute>
+                  }
+                />
                 <Route
                   path="/monthly-summary"
                   element={

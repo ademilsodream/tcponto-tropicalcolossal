@@ -147,7 +147,7 @@ export function EmployeeBottomNav({ avisosPorLer = 0 }: { avisosPorLer?: number 
   const { pathname } = useLocation();
   const { profile } = useOptimizedAuth();
   const itens = itensVisiveis(profile as { contratado?: boolean } | null);
-  const [painel, setPainel] = React.useState<'pedidos' | 'mais' | null>(null);
+  const [painel, setPainel] = React.useState<'mais' | null>(null);
   const grupo = grupoDaRota(pathname);
   const noMes = pathname === '/monthly-summary' || pathname === '/detailed-report';
 
@@ -179,11 +179,11 @@ export function EmployeeBottomNav({ avisosPorLer = 0 }: { avisosPorLer?: number 
           <CalendarDays className="h-6 w-6" />
           Mês
         </Link>
-        <button type="button" onClick={() => setPainel('pedidos')} className={cn(base, tom(grupo === 'pedidos'))}>
+        <Link to="/pedidos" aria-current={grupo === 'pedidos' ? 'page' : undefined} className={cn(base, tom(grupo === 'pedidos'))}>
           {traco(grupo === 'pedidos')}
           <FileText className="h-6 w-6" />
           Pedidos
-        </button>
+        </Link>
         <button type="button" onClick={() => setPainel('mais')} className={cn(base, tom(grupo === 'mais'))}>
           {traco(grupo === 'mais')}
           <MoreHorizontal className="h-6 w-6" />
@@ -191,7 +191,6 @@ export function EmployeeBottomNav({ avisosPorLer = 0 }: { avisosPorLer?: number 
         </button>
       </nav>
 
-      <PainelGrupo aberto={painel === 'pedidos'} onFechar={() => setPainel(null)} titulo="Pedidos" itens={itens.filter((i) => i.grupo === 'pedidos')} />
       <PainelGrupo aberto={painel === 'mais'} onFechar={() => setPainel(null)} titulo="Mais" itens={itens.filter((i) => i.grupo === 'mais')} comSair />
     </>
   );

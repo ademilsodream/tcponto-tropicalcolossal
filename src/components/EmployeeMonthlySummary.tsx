@@ -11,6 +11,8 @@ import { useOptimizedAuth } from '@/contexts/OptimizedAuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { calculateWorkingHours } from '@/utils/timeCalculations';
 import { Progress } from '@/components/ui/progress';
+import { useNavigate } from 'react-router-dom';
+import { MonthTabs } from '@/components/layout/MonthTabs';
 
 interface MonthlySummary {
   totalHours: number;
@@ -78,10 +80,29 @@ const countBusinessDays = (start: Date, end: Date) => {
   return count;
 };
 
+interface DiaMes {
+  data: string;
+  dia: number;
+  dow: number;
+  tipo: 'normal' | 'extra' | 'falta' | 'folga' | 'vazio' | 'futuro';
+  extra: number;
+}
+
+const COR_DIA: Record<DiaMes['tipo'], string> = {
+  normal: 'bg-accent/25 text-teal-ink',
+  extra: 'bg-warning/25 text-warning-ink',
+  falta: 'bg-destructive/20 text-danger-ink',
+  folga: 'bg-muted text-muted-foreground',
+  vazio: 'bg-card border border-border text-muted-foreground',
+  futuro: 'bg-muted/40 text-muted-foreground/50',
+};
+
 const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selectedMonth: initialMonth }) => {
   // Estado interno para período selecionado
   const [selectedYear, setSelectedYear] = useState(initialMonth.getFullYear());
   const [selectedMonthIndex, setSelectedMonthIndex] = useState(initialMonth.getMonth());
+  const [dias, setDias] = useState<DiaMes[]>([]);
+  const navigate = useNavigate();
   
   const [summary, setSummary] = useState<MonthlySummary>({
     totalHours: 0,
@@ -269,8 +290,31 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
         };
       }, initial);
 
-      const overtimeHours = Math.max(0, result.totalHours - result.plannedHours);
-      const normalHours = result.totalHours - overtimeHours;
+      // Horas extra contadas DIA A DIA (como no TCRH): em cada dia, o que passa da
+      // jornada é extra. Usa as colunas normal_hours/overtime_hours que a base de
+      // dados calcula em cada registo. As horas previstas ficam só como referência.
+      const overtimeHours = (records || []).reduce((s, r: any) => s + Number(r.overtime_hours || 0), 0);
+      const normalHours = (records || []).reduce((s, r: any) => s + Number(r.normal_hours || 0), 0);
+
+      // Estado de cada dia do mês para o calendário
+      const hojeStr = format(new Date(), 'yyyy-MM-dd');
+      const diasMes: DiaMes[] = [];
+      const c = new Date(periodStart);
+      while (c <= periodEnd) {
+        const ds = format(c, 'yyyy-MM-dd');
+        const r: any = recordsByDate.get(ds);
+        const dow = c.getDay();
+        let tipo: DiaMes['tipo'];
+        if (ds > hojeStr) tipo = 'futuro';
+        else if (r?.clock_in && !r?.clock_out && ds < hojeStr) tipo = 'falta';
+        else if (r?.clock_in && Number(r?.overtime_hours || 0) > 0) tipo = 'extra';
+        else if (r?.clock_in) tipo = 'normal';
+        else if (dow === 0 || dow === 6) tipo = 'folga';
+        else tipo = 'vazio';
+        diasMes.push({ data: ds, dia: c.getDate(), dow, tipo, extra: Number(r?.overtime_hours || 0) });
+        c.setDate(c.getDate() + 1);
+      }
+      setDias(diasMes);
 
       setSummary({ ...result, normalHours, overtimeHours });
     } catch (error) {
@@ -328,12 +372,13 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
+      <div className="bg-card shadow-sm border-b border-border px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Calendar className="w-6 h-6 text-secondary" />
-            <h1 className="text-xl font-bold text-foreground">Resumo Mensal</h1>
+            <h1 className="text-xl font-bold text-foreground">Mês</h1>
           </div>
+          <MonthTabs />
         </div>
       </div>
 
@@ -379,70 +424,70 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
           <Progress value={progress} className="h-4" />
         </div>
 
-        {/* Cards de métricas */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 bg-white rounded-xl shadow-sm border">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-indigo-50 text-indigo-600">
-                <Briefcase className="w-6 h-6" />
+        {/* Números do mês */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {[
+            { label: 'Dias trabalhados', valor: String(summary.workingDays), Icon: Briefcase, tom: 'bg-secondary/12 text-secondary' },
+            { label: 'Horas trabalhadas', valor: formatHoursAsTime(summary.totalHours), Icon: Clock9, tom: 'bg-accent/15 text-teal-ink' },
+            { label: 'Horas extra', valor: formatHoursAsTime(summary.overtimeHours), Icon: AlarmClock, tom: 'bg-warning/15 text-warning-ink' },
+            { label: 'Horas previstas', valor: formatHoursAsTime(summary.plannedHours), Icon: AlarmClock, tom: 'bg-muted text-muted-foreground' },
+            { label: 'Horas de almoço', valor: formatHoursAsTime(summary.lunchHours), Icon: Coffee, tom: 'bg-muted text-muted-foreground' },
+          ].map((k, i) => (
+            <div key={k.label} className={`rounded-2xl border border-border bg-card p-3 shadow-sm ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
+              <div className="flex items-center gap-2">
+                <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${k.tom}`}>
+                  <k.Icon className="h-4 w-4" />
+                </span>
+                <p className="text-xs font-medium text-muted-foreground">{k.label}</p>
               </div>
-              <div>
-                <p className="text-sm text-muted-foreground uppercase font-medium">Dias trabalhados</p>
-                <p className="text-2xl font-bold text-foreground">{summary.workingDays}</p>
-              </div>
+              <p className="mt-2 text-xl font-extrabold tabular-nums text-foreground">{k.valor}</p>
             </div>
-          </div>
-
-          <div className="p-4 bg-white rounded-xl shadow-sm border">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-success/15 text-success-ink">
-                <Clock9 className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground uppercase font-medium">Horas trabalhadas</p>
-                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.totalHours)}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-4 bg-white rounded-xl shadow-sm border">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-secondary/12 text-secondary">
-                <AlarmClock className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground uppercase font-medium">Horas previstas</p>
-                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.plannedHours)}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-4 bg-white rounded-xl shadow-sm border">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-warning/15 text-warning-ink">
-                <AlarmClock className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground uppercase font-medium">Horas extras</p>
-                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.overtimeHours)}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-4 bg-white rounded-xl shadow-sm border">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-lg bg-purple-50 text-purple-600">
-                <Coffee className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground uppercase font-medium">Horas de almoço</p>
-                <p className="text-2xl font-bold text-foreground">{formatHoursAsTime(summary.lunchHours)}</p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
-
+        {/* Calendário do mês */}
+        <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-sm font-bold text-foreground">Dia a dia</h2>
+            {dias.filter((d) => d.tipo === 'falta').length > 0 && (
+              <span className="rounded-full bg-destructive/12 px-2 py-0.5 text-xs font-bold text-danger-ink">
+                {dias.filter((d) => d.tipo === 'falta').length} a rever
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-muted-foreground">
+            {['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((d, i) => <span key={i}>{d}</span>)}
+          </div>
+          <div className="mt-1 grid grid-cols-7 gap-1">
+            {dias.length > 0 && Array.from({ length: (dias[0].dow + 6) % 7 }).map((_, i) => <span key={`v${i}`} />)}
+            {dias.map((d) => (
+              <button
+                key={d.data}
+                type="button"
+                onClick={() => d.tipo === 'falta' && navigate('/adjust-previous-days')}
+                title={d.tipo === 'falta' ? 'Falta a saída: tocar para pedir ajuste' : d.tipo === 'extra' ? `Com extra: ${formatHoursAsTime(d.extra)}` : undefined}
+                className={`h-9 rounded-lg text-xs font-bold tabular-nums ${COR_DIA[d.tipo]} ${d.data === format(new Date(), 'yyyy-MM-dd') ? 'ring-2 ring-accent' : ''} ${d.tipo === 'falta' ? 'cursor-pointer' : 'cursor-default'}`}
+              >
+                {d.dia}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-accent/40" />Normal</span>
+            <span className="inline-flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-warning/40" />Com extra</span>
+            <span className="inline-flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-destructive/30" />Falta a saída</span>
+            <span className="inline-flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-muted" />Folga</span>
+          </div>
+          {dias.some((d) => d.tipo === 'falta') && (
+            <button
+              type="button"
+              onClick={() => navigate('/adjust-previous-days')}
+              className="mt-3 text-sm font-semibold text-secondary hover:underline"
+            >
+              Pedir ajuste dos dias a rever →
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
