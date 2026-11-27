@@ -28,7 +28,7 @@ if [ ! -f "$ENTRADA" ]; then
 fi
 
 "$BT/zipalign" -f -p 4 "$ENTRADA" "$ALINHADA"
-echo "A assinar $SAIDA com $CHAVE…"
+echo "A assinar ${SAIDA} com ${CHAVE}..."
 "$BT/apksigner" sign --ks "$CHAVE" --out "$SAIDA" "$ALINHADA"
 rm -f "$ALINHADA"
 
