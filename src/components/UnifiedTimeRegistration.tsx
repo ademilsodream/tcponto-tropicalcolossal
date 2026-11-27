@@ -5,15 +5,13 @@ import { useToast } from '@/hooks/use-toast';
 import { useOptimizedAuth } from '@/contexts/OptimizedAuthContext';
 import { useUnifiedLocation } from '@/hooks/useUnifiedLocation';
 import { supabase } from '@/integrations/supabase/client';
-import { Clock } from 'lucide-react';
-import { UnifiedGPSStatus } from './UnifiedGPSStatus';
+import { LogIn, LogOut, Coffee, Loader2, CheckCircle2, Timer, MapPin, Check } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { TimeRegistration } from '@/types/timeRegistration';
 import { AllowedLocation } from '@/types/index';
 import { reverseGeocode } from '@/utils/geocoding';
 import { calculateAdjustedTime } from '@/utils/calculateAdjustedTime';
-import { TimeRegistrationProgress } from './TimeRegistrationProgress';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnnouncementNotification } from './AnnouncementNotification';
@@ -136,16 +134,84 @@ const LiveClock: React.FC = React.memo(() => {
     return () => clearInterval(id);
   }, []);
   return (
-    <div className="mb-4">
-      <div className="text-base text-muted-foreground">{format(now, "EEE, dd MMM yyyy", { locale: ptBR })}</div>
-      <div className="text-3xl font-bold tracking-wide mt-1">{format(now, 'HH:mm:ss')}</div>
+    <div className="mt-5 text-center">
+      <div className="text-[44px] font-extrabold leading-none tracking-tight tabular-nums">{format(now, 'HH:mm:ss')}</div>
+      <div className="mt-2 text-sm font-semibold text-white/60 first-letter:uppercase">{format(now, "EEEE, d 'de' MMMM", { locale: ptBR })}</div>
     </div>
   );
 });
 LiveClock.displayName = 'LiveClock';
 
-const MemoGPSStatus = React.memo(UnifiedGPSStatus);
-const MemoProgress = React.memo(TimeRegistrationProgress);
+const PASSOS: { key: 'clock_in' | 'lunch_start' | 'lunch_end' | 'clock_out'; label: string }[] = [
+  { key: 'clock_in', label: 'Entrada' },
+  { key: 'lunch_start', label: 'Almoço' },
+  { key: 'lunch_end', label: 'Volta' },
+  { key: 'clock_out', label: 'Saída' },
+];
+
+const minutos = (hhmm?: string | null) => {
+  if (!hhmm) return null;
+  const [h, m] = String(hhmm).split(':').map(Number);
+  return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
+};
+
+/** Horas trabalhadas hoje (só para mostrar): entrada → saída ou agora, menos o almoço. */
+const horasHoje = (rec: any, agoraMin: number) => {
+  const ent = minutos(rec?.clock_in);
+  if (ent === null) return null;
+  const sai = minutos(rec?.clock_out) ?? agoraMin;
+  const iniA = minutos(rec?.lunch_start);
+  const fimA = iniA !== null ? (minutos(rec?.lunch_end) ?? (rec?.clock_out ? iniA : agoraMin)) : null;
+  const almoco = iniA !== null && fimA !== null ? Math.max(0, fimA - iniA) : 0;
+  const total = Math.max(0, sai - ent - almoco);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+};
+
+const DayTimeline: React.FC<{ record: any | null; nextAction: string | null }> = React.memo(({ record, nextAction }) => {
+  const [agora, setAgora] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setAgora(new Date()), 60000);
+    return () => clearInterval(id);
+  }, []);
+  const feitas = PASSOS.filter((p) => record?.[p.key]).length;
+  const horas = horasHoje(record, agora.getHours() * 60 + agora.getMinutes());
+  return (
+    <div className="mt-5 rounded-2xl border border-border bg-card p-4 shadow-sm">
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="text-sm font-bold text-foreground">Hoje</h2>
+        <span className="text-xs text-muted-foreground">
+          {horas ? `${horas} trabalhadas` : 'Ainda sem registos'} · {feitas} de 4
+        </span>
+      </div>
+      <ol className="relative grid grid-cols-4 gap-1">
+        <span className="absolute left-[12%] right-[12%] top-4 h-0.5 bg-border" aria-hidden="true" />
+        {PASSOS.map((p, i) => {
+          const hora = record?.[p.key] ? String(record[p.key]).slice(0, 5) : null;
+          const atual = !hora && nextAction === p.key;
+          return (
+            <li key={p.key} className="relative flex flex-col items-center gap-1 text-center">
+              <span
+                className={`z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-extrabold ${
+                  hora
+                    ? 'border-success bg-success text-white'
+                    : atual
+                      ? 'border-accent bg-accent/15 text-teal-ink'
+                      : 'border-border bg-card text-muted-foreground/70'
+                }`}
+              >
+                {hora ? <Check className="h-4 w-4" /> : i + 1}
+              </span>
+              <span className="text-xs font-semibold text-foreground">{p.label}</span>
+              <span className={`font-mono text-xs tabular-nums ${hora ? 'font-bold text-foreground' : 'text-muted-foreground/70'}`}>{hora ?? '—'}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+});
+DayTimeline.displayName = 'DayTimeline';
+
 
 const UnifiedTimeRegistration: React.FC = () => {
   const [isRegistering, setIsRegistering] = useState(false);
@@ -596,110 +662,146 @@ const UnifiedTimeRegistration: React.FC = () => {
 
   // O estado prévio do GPS é apenas informativo. A decisão definitiva é feita
   // com uma nova coleta ao tocar, evitando bloquear por uma leitura antiga/instável.
-  const buttonDisabled = isRegistering || (cooldownEndTime !== null && cooldownEndTime > Date.now());
+  const emCooldown = cooldownEndTime !== null && cooldownEndTime > Date.now();
+  // Próxima marcação (só para mostrar no botão; a gravação volta a calcular ao tocar)
+  const nextAction = getNextActionFromRecord(lastRegistration?.date === format(new Date(), 'yyyy-MM-dd') ? lastRegistration : null);
+  const diaConcluido = nextAction === null;
+  const buttonDisabled = isRegistering || emCooldown || diaConcluido;
+
+  const ACAO: Record<NonNullable<typeof nextAction>, { titulo: string; Icon: typeof LogIn }> = {
+    clock_in: { titulo: 'Registar\nentrada', Icon: LogIn },
+    lunch_start: { titulo: 'Iniciar\nalmoço', Icon: Coffee },
+    lunch_end: { titulo: 'Voltar do\nalmoço', Icon: Coffee },
+    clock_out: { titulo: 'Registar\nsaída', Icon: LogOut },
+  };
+  const textoBotao = registrationPhase === 'gps'
+    ? 'A confirmar\nGPS…'
+    : registrationPhase === 'saving'
+      ? 'A gravar…'
+      : diaConcluido
+        ? 'Dia\nconcluído'
+        : emCooldown && remainingCooldown !== null
+          ? `Aguarde\n${formatRemaining(remainingCooldown)}`
+          : ACAO[nextAction!].titulo;
+  const IconeBotao = isRegistering ? Loader2 : diaConcluido ? CheckCircle2 : emCooldown ? Timer : ACAO[nextAction!].Icon;
+  const corBotao = buttonDisabled
+    ? 'bg-muted text-muted-foreground'
+    : nextAction === 'clock_out'
+      ? 'bg-gradient-to-br from-[#FDBA74] via-warning to-[#EA580C] text-white'
+      : 'bg-gradient-to-br from-[#3FE0CF] via-accent to-[#0EA593] text-navy';
+
+  // Local antes de tocar (informativo)
+  const dist = Math.round(validationResult?.distance ?? 0);
+  const obra = validationResult?.closestLocation?.name;
+  const qualidade = gpsQuality?.quality ? { EXCELENTE: 'GPS excelente', BOM: 'GPS bom', REGULAR: 'GPS regular', RUIM: 'GPS fraco' }[gpsQuality.quality] : null;
+  let local: { tom: 'ok' | 'mau' | 'neutro'; texto: string };
+  if (isRemote) local = { tom: 'ok', texto: 'Trabalho remoto · sem verificação de obra' };
+  else if (loading || loadingLocations) local = { tom: 'neutro', texto: 'A obter a sua localização…' };
+  else if (obra && canRegister) local = { tom: 'ok', texto: `${obra} · ${dist} m${qualidade ? ` · ${qualidade}` : ''}` };
+  else if (obra) local = { tom: 'mau', texto: `A ${dist >= 1000 ? `${(dist / 1000).toFixed(1).replace('.', ',')} km` : `${dist} m`} de ${obra}` };
+  else if (error) local = { tom: 'mau', texto: error };
+  else local = { tom: 'neutro', texto: 'Localização ainda não disponível' };
+
+  const agora = new Date();
+  const hora = agora.getHours();
+  const saudacao = hora < 12 ? 'Bom dia' : hora < 20 ? 'Boa tarde' : 'Boa noite';
+  const nome = profile?.name || user?.email || '';
+  const primeiroNome = nome.split(/[\s@]/)[0];
+  const iniciais = nome.split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b border-border px-4 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Clock className="w-6 h-6 text-secondary" />
-            <h1 className="text-xl font-bold text-foreground">Registro de Ponto</h1>
+    <div className="min-h-screen bg-background pb-8">
+      {/* Topo: saudação, relógio e estado da ligação */}
+      <div className="bg-gradient-to-br from-navy via-[#062E5C] to-[#0A5878] px-4 pb-20 pt-4 text-white">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-extrabold text-navy">
+              {iniciais || '?'}
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs text-white/60">{saudacao},</p>
+              <p className="truncate text-base font-bold leading-tight">{nome}</p>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-shrink-0 items-center gap-2">
             {!online && (
-              <Badge variant="destructive" className="gap-1">
-                <WifiOff className="w-3 h-3" /> Offline
-              </Badge>
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold">
+                <WifiOff className="h-3.5 w-3.5" /> Offline
+              </span>
             )}
             {pendingCount > 0 && (
-              <Badge
-                variant="secondary"
-                className="gap-1 cursor-pointer"
+              <button
+                type="button"
                 onClick={() => online && !syncing && syncNow()}
-                title={online ? 'Clique para sincronizar agora' : 'Aguardando internet'}
+                title={online ? 'Tocar para enviar agora' : 'A aguardar internet'}
+                className="inline-flex items-center gap-1 rounded-full bg-warning px-2.5 py-1 text-xs font-bold text-white"
               >
-                <CloudUpload className="w-3 h-3" />
-                {syncing ? 'Enviando…' : `${pendingCount} pendente${pendingCount > 1 ? 's' : ''}`}
-              </Badge>
+                <CloudUpload className="h-3.5 w-3.5" />
+                {syncing ? 'A enviar…' : `${pendingCount} por enviar`}
+              </button>
             )}
           </div>
         </div>
+        <LiveClock />
       </div>
 
-      {/* Content */}
-      <div className="p-4 space-y-4">
-        {/* Anúncios */}
-        {user && <AnnouncementNotification userId={user.id} />}
-
-        {/* Cartão principal - funcionário, relógio, ação */}
-        <div className="w-full bg-white/90 rounded-xl shadow-sm px-4 py-4">
-          <div className="mb-3">
-            <div className="uppercase text-xs text-muted-foreground font-medium">Funcionário</div>
-            <div className="text-base font-semibold text-foreground">{profile?.name || user?.email}</div>
-          </div>
-
-          {/* Data e hora */}
-          <LiveClock />
-
-          <div className="grid grid-cols-2 gap-3 mb-4">
-            <Button
+      <div className="mx-auto max-w-xl px-4">
+        {/* Botão principal com a próxima marcação */}
+        <div className="-mt-16 flex flex-col items-center gap-3">
+          <div className="rounded-full bg-card p-2.5 shadow-[0_18px_34px_-16px_rgba(2,27,64,0.55)]">
+            <button
+              type="button"
               onClick={handleTimeRegistration}
               disabled={buttonDisabled}
-              size="lg"
-              className="h-16 text-lg font-semibold"
+              aria-label={textoBotao.replace('\n', ' ')}
+              className={`flex h-36 w-36 flex-col items-center justify-center gap-1.5 rounded-full text-center text-[15px] font-extrabold leading-tight shadow-[inset_0_-6px_0_rgba(2,27,64,0.12)] transition-transform active:scale-95 disabled:active:scale-100 sm:h-40 sm:w-40 ${corBotao}`}
             >
-              {registrationPhase === 'gps' ? 'Confirmando GPS…' : registrationPhase === 'saving' ? 'Gravando…' : 'Registrar'}
-            </Button>
-            <Button
-              variant="outline"
-              onClick={calibrateForCurrentLocation}
-              className="h-16 text-lg"
-            >
-              Calibrar GPS
-            </Button>
+              <IconeBotao className={`h-7 w-7 ${isRegistering ? 'animate-spin' : ''}`} />
+              <span className="whitespace-pre-line">{textoBotao}</span>
+            </button>
           </div>
 
-          {/* Cooldown */}
-          {remainingCooldown !== null && (
-            <div className="mb-4 text-center text-sm text-muted-foreground">
-              Aguarde {formatRemaining(remainingCooldown)} para novo registro
-            </div>
+          <span
+            className={`inline-flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${
+              local.tom === 'ok' ? 'bg-accent/15 text-teal-ink' : local.tom === 'mau' ? 'bg-destructive/12 text-danger-ink' : 'bg-muted text-muted-foreground'
+            }`}
+          >
+            {local.tom === 'neutro' && !isRemote ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MapPin className="h-3.5 w-3.5 flex-shrink-0" />}
+            <span className="truncate">{local.texto}</span>
+          </span>
+
+          {local.tom === 'mau' && !isRemote && (
+            <p className="max-w-xs text-center text-xs text-muted-foreground">
+              Aproxime-se da obra. Ao tocar, o GPS é lido de novo antes de gravar.
+            </p>
           )}
 
-          {/* Status GPS */}
-          <MemoGPSStatus
-            loading={loading || loadingLocations}
-            error={error}
-            location={location}
-            gpsQuality={gpsQuality}
-            validationResult={validationResult}
-            canRegister={isRemote ? true : canRegister}
-            calibration={calibration}
-            validateLocation={validateLocation}
-            calibrateForCurrentLocation={calibrateForCurrentLocation}
-            refreshLocation={refreshLocation}
-            clearCalibration={clearCalibration}
-            debug={debug}
-            hideDetails={true}
-            showCalibrate={false}
-            showStatus={false}
-          />
-
-          {!isRemote && location && (
-            <div className="mt-3 text-xs text-muted-foreground">
-              {validationResult?.closestLocation?.name
-                ? `${validationResult.closestLocation.name} · ${Math.round(validationResult?.distance ?? 0)} m`
-                : `${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}`}
-            </div>
-          )}
+          <div className="flex items-center gap-3 text-xs font-semibold">
+            <button type="button" onClick={calibrateForCurrentLocation} className="text-secondary hover:underline">
+              Calibrar GPS
+            </button>
+            {!isRemote && location && (
+              <a
+                href={`https://www.google.com/maps?q=${location.latitude},${location.longitude}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-secondary hover:underline"
+              >
+                Ver no mapa
+              </a>
+            )}
+          </div>
         </div>
 
-        {/* Timeline dos registos em blocos */}
-        <div className="w-full bg-white/90 rounded-xl shadow-sm p-4">
-          <MemoProgress timeRecord={lastRegistration as any} />
-        </div>
+        {/* Avisos para o funcionário */}
+        {user && (
+          <div className="mt-5">
+            <AnnouncementNotification userId={user.id} />
+          </div>
+        )}
+
+        {/* Linha do dia */}
+        <DayTimeline record={lastRegistration?.date === format(new Date(), 'yyyy-MM-dd') ? lastRegistration : null} nextAction={nextAction} />
       </div>
     </div>
   );
