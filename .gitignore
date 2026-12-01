@@ -38,3 +38,8 @@ out/
 # Capacitor
 ios/App/App/public/
 android/app/src/main/assets/public/
+
+# Pacotes Android assinados
+*.aab
+# Emails dos funcionários (dados pessoais)
+docs/play-store/testadores.csv

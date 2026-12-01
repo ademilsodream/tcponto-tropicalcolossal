@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">TCPonto</string>
     <string name="title_activity_main">TCPonto</string>
-    <string name="package_name">com.tcponto.app</string>
-    <string name="custom_url_scheme">com.tcponto.app</string>
+    <string name="package_name">com.tcpontoapp.app</string>
+    <string name="custom_url_scheme">com.tcpontoapp.app</string>
 </resources>

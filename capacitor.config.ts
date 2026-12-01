@@ -2,7 +2,7 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.tcponto.app',
+  appId: 'com.tcpontoapp.app',
   appName: 'TCPonto',
   webDir: 'dist',
   server: {

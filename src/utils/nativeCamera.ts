@@ -167,7 +167,7 @@ export async function requestCameraPermission(): Promise<boolean> {
   try {
     const status = await Camera.checkPermissions();
     if (status.camera === 'granted') return true;
-    const requested = await Camera.requestPermissions({ permissions: ['camera', 'photos'] });
+    const requested = await Camera.requestPermissions({ permissions: ['camera'] });
     return requested.camera === 'granted';
   } catch {
     return false;

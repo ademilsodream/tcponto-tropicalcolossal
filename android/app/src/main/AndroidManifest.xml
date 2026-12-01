@@ -63,12 +63,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Permissões para arquivos e documentos -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28" />
+    <!-- Ficheiros e fotos: o seletor do Android e a câmara não precisam de acesso à galeria
+         (política da Google Play sobre READ_MEDIA_IMAGES). -->
 
     <!-- Permissões para câmera (para documentos/fotos) -->
     <uses-permission android:name="android.permission.CAMERA" />
