@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import CardSalarioMes from '@/components/empresa/CardSalarioMes';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -447,6 +448,10 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
               <p className="mt-2 text-xl font-extrabold tabular-nums text-foreground">{k.valor}</p>
             </div>
           ))}
+          {/* Valores só no menu Empresa (administradores); o funcionário nunca vê este card. */}
+          {modoAdmin && userId && (
+            <CardSalarioMes employeeId={userId} ano={selectedYear} mesIndex={selectedMonthIndex} className="col-span-2 sm:col-span-1" />
+          )}
         </div>
 
         {/* Calendário do mês */}
