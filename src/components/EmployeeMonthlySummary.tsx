@@ -29,6 +29,8 @@ interface MonthlySummary {
 interface EmployeeMonthlySummaryProps {
   selectedMonth: Date;
   onBack?: () => void;
+  /** Menu Empresa (administradores): mostra o resumo deste funcionário em vez do próprio. */
+  userId?: string;
 }
 
 // Função para formatar horas no padrão HH:MM
@@ -97,7 +99,7 @@ const COR_DIA: Record<DiaMes['tipo'], string> = {
   futuro: 'bg-muted/40 text-muted-foreground/50',
 };
 
-const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selectedMonth: initialMonth }) => {
+const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selectedMonth: initialMonth, userId }) => {
   // Estado interno para período selecionado
   const [selectedYear, setSelectedYear] = useState(initialMonth.getFullYear());
   const [selectedMonthIndex, setSelectedMonthIndex] = useState(initialMonth.getMonth());
@@ -119,7 +121,9 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
   const [hourlyRate, setHourlyRate] = useState(50);
   const [profileLoaded, setProfileLoaded] = useState(false);
   const { formatCurrency } = useCurrency();
-  const { user } = useOptimizedAuth();
+  const { user: authUser } = useOptimizedAuth();
+  const user = React.useMemo(() => (userId ? { id: userId } : authUser), [userId, authUser]);
+  const modoAdmin = !!userId;
 
   // Data base do período selecionado (primeiro dia do mês)
   const baseDate = new Date(selectedYear, selectedMonthIndex, 1);
@@ -464,7 +468,7 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
               <button
                 key={d.data}
                 type="button"
-                onClick={() => d.tipo === 'falta' && navigate('/adjust-previous-days')}
+                onClick={() => !modoAdmin && d.tipo === 'falta' && navigate('/adjust-previous-days')}
                 title={d.tipo === 'falta' ? 'Falta a saída: tocar para pedir ajuste' : d.tipo === 'extra' ? `Com extra: ${formatHoursAsTime(d.extra)}` : undefined}
                 className={`h-9 rounded-lg text-xs font-bold tabular-nums ${COR_DIA[d.tipo]} ${d.data === format(new Date(), 'yyyy-MM-dd') ? 'ring-2 ring-accent' : ''} ${d.tipo === 'falta' ? 'cursor-pointer' : 'cursor-default'}`}
               >
@@ -478,7 +482,7 @@ const EmployeeMonthlySummary: React.FC<EmployeeMonthlySummaryProps> = ({ selecte
             <span className="inline-flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-destructive/30" />Falta a saída</span>
             <span className="inline-flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-muted" />Folga</span>
           </div>
-          {dias.some((d) => d.tipo === 'falta') && (
+          {!modoAdmin && dias.some((d) => d.tipo === 'falta') && (
             <button
               type="button"
               onClick={() => navigate('/adjust-previous-days')}

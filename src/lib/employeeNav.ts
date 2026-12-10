@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  Building2,
   Clock,
   CreditCard,
   DollarSign,
@@ -15,7 +16,7 @@ import {
 } from 'lucide-react';
 
 /** Ecrãs do TCPonto (as rotas são as mesmas de sempre). */
-export type GrupoNav = 'ponto' | 'pedidos' | 'mais';
+export type GrupoNav = 'ponto' | 'pedidos' | 'mais' | 'empresa';
 
 export interface ItemNav {
   path: string;
@@ -26,6 +27,8 @@ export interface ItemNav {
   descricao?: string;
   /** Só para funcionários contratados (mesma regra do menu antigo). */
   soContratado?: boolean;
+  /** Só para administradores (menu Empresa). */
+  soAdmin?: boolean;
 }
 
 export const ITENS_NAV: ItemNav[] = [
@@ -41,15 +44,21 @@ export const ITENS_NAV: ItemNav[] = [
   { path: '/tools', label: 'Ferramentas', icon: Wrench, grupo: 'mais', descricao: 'Ferramentas em meu nome' },
   { path: '/business-card', label: 'Cartão Business', icon: CreditCard, grupo: 'mais', descricao: 'Saldo e despesas' },
   { path: '/profile', label: 'Meu perfil', icon: User, grupo: 'mais', descricao: 'Dados pessoais' },
+  { path: '/empresa', label: 'Funcionários', icon: Building2, grupo: 'empresa', descricao: 'Ponto, localizações e valores', soAdmin: true },
 ];
 
-export const TITULO_GRUPO: Record<GrupoNav, string> = { ponto: 'Ponto', pedidos: 'Pedidos', mais: 'Mais' };
+export const TITULO_GRUPO: Record<GrupoNav, string> = { ponto: 'Ponto', pedidos: 'Pedidos', mais: 'Mais', empresa: 'Empresa' };
 
 /** Itens que este funcionário pode ver. */
-export function itensVisiveis(profile: { contratado?: boolean | null } | null | undefined): ItemNav[] {
-  return ITENS_NAV.filter((i) => !i.soContratado || profile?.contratado === true);
+export function itensVisiveis(profile: { contratado?: boolean | null } | null | undefined, isAdmin = false): ItemNav[] {
+  return ITENS_NAV.filter((i) => (!i.soContratado || profile?.contratado === true) && (!i.soAdmin || isAdmin));
 }
 
+/** O item está ativo nesta rota (o menu Empresa inclui o detalhe de cada funcionário). */
+export const rotaAtiva = (item: ItemNav, pathname: string) =>
+  item.path === '/empresa' ? pathname === '/empresa' || pathname.startsWith('/empresa/') : pathname === item.path;
+
 export function grupoDaRota(pathname: string): GrupoNav {
+  if (pathname.startsWith('/empresa')) return 'mais';
   return ITENS_NAV.find((i) => i.path === pathname)?.grupo ?? 'ponto';
 }

@@ -38,6 +38,8 @@ interface TimeRecord {
 interface EmployeeDetailedReportProps {
   selectedMonth: Date;
   onBack: () => void;
+  /** Menu Empresa (administradores): mostra o espelho deste funcionário em vez do próprio. */
+  userId?: string;
 }
 
 // Função para formatar horas no padrão HH:MM
@@ -55,8 +57,9 @@ const formatHoursAsTime = (hours: number) => {
 
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
-const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack }) => {
-  const { user } = useOptimizedAuth();
+const EmployeeDetailedReport: React.FC<EmployeeDetailedReportProps> = ({ onBack, userId }) => {
+  const { user: authUser } = useOptimizedAuth();
+  const user = useMemo(() => (userId ? { id: userId } : authUser), [userId, authUser]);
   const { formatCurrency } = useCurrency();
 
   // Estados para as datas de início e fim do período (mês atual por padrão)

@@ -25,6 +25,8 @@ const EmployeeProfile = lazy(() => import('@/components/EmployeeProfile'));
 const EmployeeTools = lazy(() => import('@/components/EmployeeTools'));
 const MaterialRequests = lazy(() => import('@/components/MaterialRequests'));
 const BusinessCard = lazy(() => import('@/components/BusinessCard'));
+const EmpresaFuncionariosPage = lazy(() => import('@/pages/EmpresaFuncionariosPage'));
+const EmpresaFuncionarioPage = lazy(() => import('@/pages/EmpresaFuncionarioPage'));
 
 const RouteFallback = () => (
   <div className="flex items-center justify-center py-16">
@@ -162,6 +164,26 @@ function App() {
                     <ProtectedRoute>
                       <EmployeeLayout>
                         <EmployeeProfile />
+                      </EmployeeLayout>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/empresa"
+                  element={
+                    <ProtectedRoute>
+                      <EmployeeLayout>
+                        <EmpresaFuncionariosPage />
+                      </EmployeeLayout>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/empresa/:id"
+                  element={
+                    <ProtectedRoute>
+                      <EmployeeLayout>
+                        <EmpresaFuncionarioPage />
                       </EmployeeLayout>
                     </ProtectedRoute>
                   }

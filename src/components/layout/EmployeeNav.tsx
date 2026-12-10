@@ -4,7 +4,8 @@ import { CalendarDays, ChevronRight, Clock, FileText, Loader2, LogOut, MoreHoriz
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer';
 import { useOptimizedAuth } from '@/contexts/OptimizedAuthContext';
 import { useSignOut } from '@/hooks/useSignOut';
-import { itensVisiveis, grupoDaRota, TITULO_GRUPO, type GrupoNav, type ItemNav } from '@/lib/employeeNav';
+import { itensVisiveis, grupoDaRota, rotaAtiva, TITULO_GRUPO, type GrupoNav, type ItemNav } from '@/lib/employeeNav';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { cn } from '@/lib/utils';
 
 const iniciais = (nome?: string | null) =>
@@ -15,8 +16,9 @@ export function EmployeeSidebar() {
   const { pathname } = useLocation();
   const { profile, user } = useOptimizedAuth();
   const { sair, aSair } = useSignOut();
-  const itens = itensVisiveis(profile as { contratado?: boolean } | null);
-  const grupos: GrupoNav[] = ['ponto', 'pedidos', 'mais'];
+  const { isAdmin } = useIsAdmin();
+  const itens = itensVisiveis(profile as { contratado?: boolean } | null, isAdmin);
+  const grupos: GrupoNav[] = (['ponto', 'pedidos', 'mais', 'empresa'] as GrupoNav[]).filter((g) => itens.some((i) => i.grupo === g));
 
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-navy text-white lg:flex">
@@ -33,7 +35,7 @@ export function EmployeeSidebar() {
             <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white/45">{TITULO_GRUPO[g]}</p>
             <div className="space-y-0.5">
               {itens.filter((i) => i.grupo === g).map((i) => {
-                const ativo = pathname === i.path;
+                const ativo = rotaAtiva(i, pathname);
                 const Icon = i.icon;
                 return (
                   <Link
@@ -98,7 +100,7 @@ function PainelGrupo({
         <div className="space-y-1 px-3 pb-2">
           {itens.map((i) => {
             const Icon = i.icon;
-            const ativo = pathname === i.path;
+            const ativo = rotaAtiva(i, pathname);
             return (
               <button
                 key={i.path}
@@ -146,7 +148,8 @@ function PainelGrupo({
 export function EmployeeBottomNav({ avisosPorLer = 0 }: { avisosPorLer?: number }) {
   const { pathname } = useLocation();
   const { profile } = useOptimizedAuth();
-  const itens = itensVisiveis(profile as { contratado?: boolean } | null);
+  const { isAdmin } = useIsAdmin();
+  const itens = itensVisiveis(profile as { contratado?: boolean } | null, isAdmin);
   const [painel, setPainel] = React.useState<'mais' | null>(null);
   const grupo = grupoDaRota(pathname);
   const noMes = pathname === '/monthly-summary' || pathname === '/detailed-report';
@@ -191,7 +194,7 @@ export function EmployeeBottomNav({ avisosPorLer = 0 }: { avisosPorLer?: number 
         </button>
       </nav>
 
-      <PainelGrupo aberto={painel === 'mais'} onFechar={() => setPainel(null)} titulo="Mais" itens={itens.filter((i) => i.grupo === 'mais')} comSair />
+      <PainelGrupo aberto={painel === 'mais'} onFechar={() => setPainel(null)} titulo="Mais" itens={itens.filter((i) => i.grupo === 'mais' || i.grupo === 'empresa')} comSair />
     </>
   );
 }
