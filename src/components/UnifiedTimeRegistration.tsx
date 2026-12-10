@@ -29,8 +29,18 @@ import {
 } from '@/utils/timeRegistrationReliability';
 import { fetchAllowedLocationsForEmployee } from '@/utils/employeeAllowedLocations';
 import { mergeTimeRecordLocations } from '@/utils/timeRecordLocations';
+import type { GpsProblem } from '@/utils/unifiedLocationSystem';
 
 const COOLDOWN_MS = 20 * 60 * 1000; // 20 minutos
+
+/** Uma leitura dentro da obra feita há menos disto é reaproveitada ao tocar (evita nova espera do GPS). */
+const LEITURA_RECENTE_MS = 60 * 1000;
+
+const PROBLEMA_GPS_CURTO: Record<GpsProblem, string> = {
+  permissao: 'Sem permissão de localização',
+  desligado: 'Localização do telemóvel desligada',
+  aproximada: 'Localização aproximada (não exata)',
+};
 
 const REQUEST_TIMEOUT_MS = 20000; // rede móvel em obra é lenta
 
@@ -330,7 +340,7 @@ const UnifiedTimeRegistration: React.FC = () => {
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
-  const { location, loading, error, validationResult, canRegister, calibration, validateLocation, calibrateForCurrentLocation, refreshLocation, forceFreshLocation, clearCalibration, gpsQuality, debug } = useUnifiedLocation(allowedLocations, true);
+  const { location, loading, error, validationResult, isValidating, canRegister, calibration, validateLocation, calibrateForCurrentLocation, refreshLocation, forceFreshLocation, clearCalibration, gpsQuality, debug } = useUnifiedLocation(allowedLocations, true);
 
   const fetchLastRegistration = useCallback(async () => {
     if (!profile?.id) return;
@@ -449,9 +459,14 @@ const UnifiedTimeRegistration: React.FC = () => {
       let ts = location ? new Date(location.timestamp) : now;
       let freshValidation = validationResult;
 
+      const leituraRecente =
+        validationResult?.valid && validationResult.location &&
+        Date.now() - validationResult.location.timestamp < LEITURA_RECENTE_MS;
+
       if (!isRemote) {
-        toast({ title: 'Aguarde', description: 'Confirmando localização GPS...', duration: 1500 });
-        const fresh = await forceFreshLocation();
+        if (!leituraRecente) toast({ title: 'Aguarde', description: 'Confirmando localização GPS...', duration: 1500 });
+        // Leitura dentro da obra há menos de 1 minuto: grava já, sem voltar a esperar pelo GPS.
+        const fresh = leituraRecente ? validationResult! : await forceFreshLocation();
         freshValidation = fresh;
         if (fresh.location) {
           lat = fresh.location.latitude;
@@ -464,7 +479,7 @@ const UnifiedTimeRegistration: React.FC = () => {
           gpsAccuracy: fresh.gpsAccuracy,
           distance: fresh.distance,
           locationName: fresh.closestLocation?.name,
-          message: fresh.message,
+          message: leituraRecente ? `leitura recente · ${fresh.message}` : fresh.gpsProblem ? `gps:${fresh.gpsProblem}` : fresh.message,
         });
         if (!fresh.valid) {
           toast({ title: 'Localização não confirmada', description: fresh.message || 'Sinal GPS instável. Tente novamente.', variant: 'destructive' });
@@ -696,6 +711,7 @@ const UnifiedTimeRegistration: React.FC = () => {
   const qualidade = gpsQuality?.quality ? { EXCELENTE: 'GPS excelente', BOM: 'GPS bom', REGULAR: 'GPS regular', RUIM: 'GPS fraco' }[gpsQuality.quality] : null;
   let local: { tom: 'ok' | 'mau' | 'neutro'; texto: string };
   if (isRemote) local = { tom: 'ok', texto: 'Trabalho remoto · sem verificação de obra' };
+  else if (validationResult?.gpsProblem && !isValidating) local = { tom: 'mau', texto: PROBLEMA_GPS_CURTO[validationResult.gpsProblem] };
   else if (loading || loadingLocations) local = { tom: 'neutro', texto: 'A obter a sua localização…' };
   else if (obra && canRegister) local = { tom: 'ok', texto: `${obra} · ${dist} m${qualidade ? ` · ${qualidade}` : ''}` };
   else if (obra) local = { tom: 'mau', texto: `A ${dist >= 1000 ? `${(dist / 1000).toFixed(1).replace('.', ',')} km` : `${dist} m`} de ${obra}` };
@@ -771,9 +787,26 @@ const UnifiedTimeRegistration: React.FC = () => {
           </span>
 
           {local.tom === 'mau' && !isRemote && (
-            <p className="max-w-xs text-center text-xs text-muted-foreground">
-              Aproxime-se da obra. Ao tocar, o GPS é lido de novo antes de gravar.
-            </p>
+            validationResult?.gpsProblem || (!validationResult?.valid && !validationResult?.closestLocation && validationResult?.message) ? (
+              <div className="w-full max-w-sm rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-center">
+                <p className="text-xs leading-relaxed text-foreground">{validationResult?.message}</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="mt-2"
+                  disabled={isValidating || isRegistering}
+                  onClick={() => void refreshLocation()}
+                >
+                  {isValidating ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : <MapPin className="mr-1 h-4 w-4" />}
+                  {validationResult?.gpsProblem === 'permissao' ? 'Permitir localização' : 'Tentar de novo'}
+                </Button>
+              </div>
+            ) : (
+              <p className="max-w-xs text-center text-xs text-muted-foreground">
+                Aproxime-se da obra. Ao tocar, o GPS é lido de novo antes de gravar.
+              </p>
+            )
           )}
 
           <div className="flex items-center gap-3 text-xs font-semibold">

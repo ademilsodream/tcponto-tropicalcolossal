@@ -122,7 +122,8 @@ export const useUnifiedLocation = (
 
       // Uma segunda coleta é permitida apenas quando o próprio GPS não estabilizou.
       // Estar fora do raio da obra continua sendo recusado imediatamente.
-      if (!result.valid && (!result.location || result.needsCalibration)) {
+      // Sem permissão ou com a localização desligada, repetir só faria esperar mais.
+      if (!result.valid && !result.gpsProblem && (!result.location || result.needsCalibration)) {
         await new Promise((resolve) => setTimeout(resolve, 750));
         UnifiedLocationSystem.clearCache();
         result = await UnifiedLocationSystem.finalValidation(allowedLocations);

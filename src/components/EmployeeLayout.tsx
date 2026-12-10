@@ -4,6 +4,7 @@ import { useOptimizedAuth } from '@/contexts/OptimizedAuthContext';
 import SessionWarning from '@/components/SessionWarning';
 import { EmployeeBottomNav, EmployeeSidebar } from '@/components/layout/EmployeeNav';
 import { useUnreadAnnouncements } from '@/hooks/useUnreadAnnouncements';
+import AtualizacaoObrigatoria from '@/components/AtualizacaoObrigatoria';
 
 interface EmployeeLayoutProps {
   children: React.ReactNode;
@@ -23,6 +24,7 @@ const EmployeeLayout: React.FC<EmployeeLayoutProps> = ({ children }) => {
   };
 
   return (
+    <AtualizacaoObrigatoria>
     <div className="min-h-screen w-full bg-background">
       {/* Aviso de sessão */}
       <SessionWarning
@@ -39,6 +41,7 @@ const EmployeeLayout: React.FC<EmployeeLayoutProps> = ({ children }) => {
         {children}
       </main>
     </div>
+    </AtualizacaoObrigatoria>
   );
 };
 

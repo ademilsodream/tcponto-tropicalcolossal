@@ -23,6 +23,8 @@ export interface UnifiedLocationResult {
   previousLocation?: string;
   needsCalibration?: boolean;
   calibrationApplied?: boolean;
+  /** Problema do telemóvel que impede ler o GPS (permissão, localização desligada ou aproximada). */
+  gpsProblem?: GpsProblem;
   debug?: {
     attempts: number;
     timeouts: number;
@@ -33,6 +35,35 @@ export interface UnifiedLocationResult {
     converged?: boolean;
   };
 }
+
+export type GpsProblem = 'permissao' | 'desligado' | 'aproximada';
+
+export const GPS_PROBLEM_MESSAGES: Record<GpsProblem, string> = {
+  permissao:
+    'O TC Ponto não tem permissão de localização. Toque em "Permitir localização" ou, nas Definições do telemóvel › Apps › TC Ponto › Permissões › Localização, escolha "Permitir durante a utilização".',
+  desligado:
+    'A localização do telemóvel está desligada. Puxe a barra de cima do ecrã, ligue "Localização" e toque em "Tentar de novo".',
+  aproximada:
+    'O TC Ponto está com localização aproximada. Nas Definições do telemóvel › Apps › TC Ponto › Permissões › Localização, ative "Usar localização exata".',
+};
+
+export class GpsProblemError extends Error {
+  constructor(public problem: GpsProblem) {
+    super(GPS_PROBLEM_MESSAGES[problem]);
+    this.name = 'GpsProblemError';
+  }
+}
+
+/** Traduz os erros do Android/navegador para um problema que o funcionário consegue resolver. */
+export const classifyGpsError = (error: unknown): GpsProblem | null => {
+  if (!error) return null;
+  if (error instanceof GpsProblemError) return error.problem;
+  const e = error as { code?: unknown; message?: unknown };
+  const text = `${String(e.code ?? '')} ${String(e.message ?? error)}`.toLowerCase();
+  if (/not enabled|disabled|turned off|services? (are |is )?off|desativad|desligad|gloc-0007|gloc-0016/.test(text)) return 'desligado';
+  if (e.code === 1 || /denied|permission|not authori[sz]ed|negad/.test(text)) return 'permissao';
+  return null;
+};
 
 export interface CalibrationData {
   locationId: string;
@@ -45,13 +76,13 @@ export interface CalibrationData {
 // Configurações otimizadas para máxima precisão
 const CONFIG = {
   // Coleta multi-amostra
-  COLLECTION_WINDOW_MS: 20000,          // janela total de coleta (GPS frio no Android)
+  COLLECTION_WINDOW_MS: 15000,          // janela total de coleta (termina antes se já estiver no raio)
   CONVERGENCE_SAMPLES: 3,               // amostras consecutivas estáveis
   CONVERGENCE_ACCURACY: 10,             // acc <= 10m para considerar convergido
   CONVERGENCE_SPREAD_M: 10,             // dispersão entre amostras
   SAMPLE_DISCARD_ACCURACY: 200,         // só descarta leituras claramente inúteis
   MIN_SAMPLES_FOR_MEDIAN: 2,
-  FALLBACK_TIMEOUT_MS: 10000,           // leitura única quando o watch não entrega nada
+  FALLBACK_TIMEOUT_MS: 8000,            // leitura única quando o watch não entrega nada
 
   // Calibração
   CALIBRATION_SAMPLES: 6,
@@ -122,7 +153,7 @@ const median = (nums: number[]): number => {
 };
 
 /** Leitura única, usada quando o watchPosition não entrega nenhuma amostra. */
-const singleReading = (): Promise<Sample | null> => {
+const singleReading = (onError?: (error: unknown) => void): Promise<Sample | null> => {
   return new Promise((resolve) => {
     const opts = { enableHighAccuracy: true, timeout: CONFIG.FALLBACK_TIMEOUT_MS, maximumAge: 0 };
     const accept = (lat: number, lng: number, acc: number) => {
@@ -134,17 +165,40 @@ const singleReading = (): Promise<Sample | null> => {
       (window as any).Capacitor.Plugins.Geolocation
         .getCurrentPosition(opts)
         .then((p: any) => accept(p.coords.latitude, p.coords.longitude, p.coords.accuracy))
-        .catch(() => resolve(null));
+        .catch((e: unknown) => { onError?.(e); resolve(null); });
       return;
     }
 
     if (!navigator.geolocation) return resolve(null);
     navigator.geolocation.getCurrentPosition(
       (p) => accept(p.coords.latitude, p.coords.longitude, p.coords.accuracy),
-      () => resolve(null),
+      (e) => { onError?.(e); resolve(null); },
       opts
     );
   });
+};
+
+/** Na app instalada: confirma (e pede, se preciso) a permissão de localização antes de ligar o GPS. */
+let approximateOnly = false;
+export const isApproximateOnly = () => approximateOnly;
+const ensureNativePermission = async (): Promise<void> => {
+  approximateOnly = false;
+  const G = (window as any)?.Capacitor?.Plugins?.Geolocation;
+  if (!isNativeApp() || !G?.checkPermissions) return;
+  let status: { location?: string; coarseLocation?: string } | undefined;
+  try {
+    status = await G.checkPermissions();
+    if (status?.location !== 'granted' && status?.coarseLocation !== 'granted' && G.requestPermissions) {
+      status = await G.requestPermissions();
+    }
+  } catch (e) {
+    const problem = classifyGpsError(e);
+    if (problem) throw new GpsProblemError(problem);
+    return; // estado desconhecido: tenta ler o GPS na mesma
+  }
+  if (!status || status.location === 'granted') return;
+  if (status.coarseLocation === 'granted') { approximateOnly = true; return; }
+  throw new GpsProblemError('permissao');
 };
 
 /**
@@ -169,8 +223,17 @@ const collectConvergedLocation = async (
     return { ...r, converged: true, samples: 1 };
   }
 
+  await ensureNativePermission();
+
   pendingLocationRequest = new Promise(async (resolve, reject) => {
     const samples: Sample[] = [];
+    let lastError: unknown = null;
+    // Permissão negada ou localização desligada: não vale a pena esperar a janela toda.
+    const onGpsError = (e: unknown) => {
+      lastError = e;
+      const problem = classifyGpsError(e);
+      if (problem && samples.length === 0) finish(null, new GpsProblemError(problem));
+    };
     let watchId: number | null = null;
     let capacitorWatchId: string | null = null;
     let settled = false;
@@ -251,12 +314,15 @@ const collectConvergedLocation = async (
         const best = [...samples].sort((a, b) => a.accuracy - b.accuracy)[0];
         finish({ location: { latitude: best.latitude, longitude: best.longitude }, accuracy: best.accuracy });
       } else {
-        const fallback = await singleReading();
+        const fallback = await singleReading((e) => { lastError = e; });
         if (settled) return;
         if (fallback) {
           finish({ location: { latitude: fallback.latitude, longitude: fallback.longitude }, accuracy: fallback.accuracy });
         } else {
-          finish(null, new Error('Não foi possível obter o GPS. Verifique se a localização está ativa e tente novamente.'));
+          const problem = classifyGpsError(lastError);
+          finish(null, problem
+            ? new GpsProblemError(problem)
+            : new Error('O telemóvel não devolveu a posição GPS. Vá para um local mais aberto (perto de uma janela ou porta) e toque em "Tentar de novo".'));
         }
       }
     }, CONFIG.COLLECTION_WINDOW_MS);
@@ -268,7 +334,8 @@ const collectConvergedLocation = async (
         capacitorWatchId = await Geolocation.watchPosition(
           { enableHighAccuracy: true, timeout: CONFIG.GPS_TIMEOUT, maximumAge: CONFIG.GPS_MAX_AGE_MS },
           (position: any, err: any) => {
-            if (err || !position) return;
+            if (err) { onGpsError(err); return; }
+            if (!position) return;
             handleSample(position.coords.latitude, position.coords.longitude, position.coords.accuracy || 999);
           }
         );
@@ -289,8 +356,9 @@ const collectConvergedLocation = async (
     watchId = navigator.geolocation.watchPosition(
       (pos) => handleSample(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy || 999),
       (err) => {
-        // Não aborta de imediato — espera mais amostras virem ou o timeout estourar
+        // Só aborta de imediato quando o erro é de permissão; senão espera mais amostras.
         console.warn('watchPosition error:', err);
+        onGpsError(err);
       },
       { enableHighAccuracy: true, timeout: CONFIG.GPS_TIMEOUT, maximumAge: CONFIG.GPS_MAX_AGE_MS }
     );
@@ -448,10 +516,14 @@ export class UnifiedLocationSystem {
         const distanceMessage = closest
           ? `Você está a ${Math.round(minD)}m de ${closest.name}. Aproxime-se para registrar o ponto.`
           : 'Nenhuma localização permitida próxima';
+        const approx = approximateOnly;
         return {
           valid: false,
           // Fora do raio com sinal ruim: a distância pode ser artefato da imprecisão.
-          message: gpsQuality.acceptable ? distanceMessage : `${distanceMessage} (sinal de GPS fraco: ±${Math.round(accuracy)}m)`,
+          message: approx
+            ? `${distanceMessage} ${GPS_PROBLEM_MESSAGES.aproximada}`
+            : gpsQuality.acceptable ? distanceMessage : `${distanceMessage} (sinal de GPS fraco: ±${Math.round(accuracy)}m)`,
+          ...(approx ? { gpsProblem: 'aproximada' as const } : {}),
           location: { ...rawLocation, accuracy, timestamp: Date.now() },
           closestLocation: closest || undefined,
           distance: minD === Infinity ? undefined : minD,
@@ -480,7 +552,13 @@ export class UnifiedLocationSystem {
         debug,
       };
     } catch (error: any) {
-      return { valid: false, message: error.message || 'Erro ao validar localização. Verifique se o GPS está ativo.', debug };
+      const gpsProblem = classifyGpsError(error) ?? undefined;
+      return {
+        valid: false,
+        message: gpsProblem ? GPS_PROBLEM_MESSAGES[gpsProblem] : (error.message || 'Erro ao validar localização. Verifique se o GPS está ativo.'),
+        gpsProblem,
+        debug,
+      };
     }
   }
 
